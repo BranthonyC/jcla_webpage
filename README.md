@@ -174,8 +174,8 @@ por punto.
 - [ ] **Precios "desde"** por servicio, opcional pero suben la conversión.
 - [ ] **Fotos de Guatemala** — el portafolio actual es trabajo del taller en Los
       Ángeles.
-- [ ] Decidir si se conserva la propiedad de Google Analytics heredada
-      (`G-WSXRY7V3D6`) o se crea una nueva para JC Atelier.
+- [x] Google Analytics: propiedad nueva `jcateliergt.com` (`G-VX3VJNJSZ8`) en la
+      cuenta Coders atelier. La heredada (`G-WSXRY7V3D6`) ya no recibe datos.
 
 ## Historia
 

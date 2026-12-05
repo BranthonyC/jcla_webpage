@@ -48,8 +48,8 @@ export const site = {
   ],
 
   analytics: {
-    /** Propiedad heredada de J&C LA Studios. Cambiar si se crea una nueva. */
-    gaId: process.env.NEXT_PUBLIC_GA_ID ?? "G-WSXRY7V3D6",
+    /** Propiedad "jcateliergt.com" (cuenta Coders atelier). La anterior, G-WSXRY7V3D6, era de J&C LA Studios. */
+    gaId: process.env.NEXT_PUBLIC_GA_ID ?? "G-VX3VJNJSZ8",
   },
 } as const;
 
