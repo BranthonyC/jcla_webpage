@@ -20,8 +20,8 @@ export const site = {
   experienceYears: 30,
   homeService: true,
 
-  /** TODO: ajustar al comprar el dominio definitivo. */
-  domain: "jcatelier.com",
+  /** Dominio real del sitio (GitHub Pages sirve el www; ver public/CNAME). Alimenta canonical, sitemap y robots. */
+  domain: "www.jcateliergt.com",
   get url() {
     return `https://${this.domain}`;
   },

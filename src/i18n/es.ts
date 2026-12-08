@@ -6,14 +6,14 @@
 export const es = {
   meta: {
     home: {
-      title: "JC Atelier | Alteraciones y confección a medida en Guatemala",
+      title: "JC Atelier | Sastrería y arreglos de ropa a domicilio en Guatemala",
       description:
-        "Taller de costura con más de 30 años de experiencia. Alteraciones, cambio de zippers, reducción de tallas, ruedos y confección a medida. Servicio a domicilio. Agenda tu fitting por WhatsApp.",
+        "Sastre con más de 30 años de oficio: arreglos de ropa, ruedos, cambio de zipper, ajuste de chumpas y reducción de tallas. Servicio a domicilio. Cotiza gratis por WhatsApp.",
     },
     services: {
-      title: "Servicios de costura | JC Atelier",
+      title: "Arreglos de ropa: ruedos, zippers, entalles y tallas | JC Atelier",
       description:
-        "Alteraciones, cambio de zippers, reducción de tallas, ruedos a máquina y originales, y confección a medida. Agenda tu fitting por WhatsApp.",
+        "Entalles, ajuste de chumpas y sacos, cambio de zipper, reducción de tallas, ruedo original de jeans y confección a medida. Listo en 2 a 4 días. Cotiza gratis por WhatsApp.",
     },
     gallery: {
       title: "Nuestro trabajo | JC Atelier",
@@ -40,7 +40,7 @@ export const es = {
   },
 
   hero: {
-    eyebrow: "Servicio de costura · Guatemala",
+    eyebrow: "Sastrería y arreglos de ropa · Guatemala",
     title: "Tu ropa, hecha a tu medida.",
     subtitle:
       "Más de 30 años de experiencia ajustando y confeccionando prendas. Alteraciones precisas y acabados profesionales para que cada prenda se adapte perfectamente a ti, conservando su estilo y apariencia original. Servicio a domicilio disponible con previa coordinación.",
@@ -71,15 +71,15 @@ export const es = {
         title: "Alteraciones",
         short: "Ajustes que hacen que una prenda te quede como fue pensada.",
         description:
-          "Entalles, mangas, hombros, cinturas y largos. Trabajamos sobre la prenda que ya tienes para que caiga como debe, respetando el corte y los acabados originales.",
+          "Entalles, mangas, hombros, cinturas y largos en camisas, pantalones, sacos, chumpas y vestidos. Trabajamos sobre la prenda que ya tienes para que caiga como debe, respetando el corte y los acabados originales.",
         bullets: ["Entalle de cintura y costados", "Ajuste de mangas y hombros", "Corrección de caída y largo"],
       },
       zippers: {
         title: "Cambio de zippers",
-        short: "Reemplazo de cierres en pantalones, chaquetas, vestidos y bolsos.",
+        short: "Reemplazo de zipper en pantalones, chumpas, vestidos, bolsos y mochilas.",
         description:
-          "Cambiamos el cierre completo buscando el color y el tipo más parecido al original, para que el arreglo no se note. Incluye cierres invisibles y de chaqueta.",
-        bullets: ["Cierres invisibles", "Cierres de chaqueta y pantalón", "Bolsos y accesorios"],
+          "Cambiamos el cierre completo buscando el color y el tipo más parecido al original, para que el arreglo no se note. Incluye cierres invisibles y de chumpa o chaqueta.",
+        bullets: ["Cierres invisibles", "Cierres de chumpa, chaqueta y pantalón", "Bolsos, mochilas y accesorios"],
       },
       tallas: {
         title: "Reducción de tallas",
@@ -90,7 +90,7 @@ export const es = {
       },
       ruedos: {
         title: "Ruedos a máquina y originales",
-        short: "Ruedos limpios, incluido el ruedo original en mezclilla.",
+        short: "Ruedos limpios, incluido el ruedo original de jeans.",
         description:
           "Hacemos el ruedo a máquina con el acabado que pida la prenda, y también el ruedo original: conservamos la costura y el desgaste de fábrica del jean al acortarlo.",
         bullets: ["Ruedo original en mezclilla", "Ruedo invisible", "Pantalón, falda y vestido"],
@@ -181,6 +181,18 @@ export const es = {
         a: "Vamos a tu casa u oficina a tomar medidas y recoger la prenda, con cita previa. Está disponible dentro del área de cobertura; escríbenos con tu zona y te confirmamos.",
       },
       {
+        q: "¿Arreglan chumpas y chaquetas de marca?",
+        a: "Sí. Cambiamos zippers, ajustamos mangas y hombros y entallamos chumpas, chaquetas y sacos, incluida ropa de marca y ropa de trabajo. Cuidamos que el arreglo no se note y que la prenda conserve su forma.",
+      },
+      {
+        q: "¿Hacen el ruedo original en jeans?",
+        a: "Sí. Acortamos el jean conservando la costura y el desgaste de fábrica del ruedo, así no se nota que se cortó. Para pantalón de vestir hacemos ruedo invisible.",
+      },
+      {
+        q: "¿Arreglan vestidos de fiesta?",
+        a: "Sí. Ajustamos el largo y el entalle de vestidos de fiesta y de graduación. Si es para un evento con fecha, escríbenos con tiempo para incluir una prueba antes de la entrega.",
+      },
+      {
         q: "¿Qué llevo al fitting?",
         a: "La prenda, y los zapatos y la ropa interior con los que la vas a usar. Eso cambia el largo y la caída más de lo que parece, sobre todo en pantalón y vestido.",
       },
@@ -211,7 +223,7 @@ export const es = {
       "Vestido",
       "Falda",
       "Camisa o blusa",
-      "Saco o chaqueta",
+      "Saco, chumpa o chaqueta",
       "Traje",
       "Otra prenda",
     ],
@@ -249,7 +261,7 @@ export const es = {
 
   footer: {
     about:
-      "Taller de costura en Guatemala. Alteraciones y confección a medida con más de 30 años de oficio.",
+      "Sastrería y taller de costura en Guatemala. Arreglos de ropa y confección a medida con más de 30 años de oficio.",
     navTitle: "Navegación",
     contactTitle: "Contacto",
     rights: "Todos los derechos reservados.",
