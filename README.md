@@ -135,21 +135,13 @@ La imagen de Open Graph (`public/og.jpg`) y el icono se regeneran con
 `.github/workflows/deploy.yml` construye y publica en cada push a `main`. Hace
 falta activar **Settings → Pages → Source: GitHub Actions** en el repositorio.
 
-### ⚠️ Antes del primer despliegue: el dominio
+### Dominio
 
-`public/CNAME` apunta a `jcatelier.com`. Ese archivo le dice a GitHub Pages que
-use ese dominio, y **si el dominio todavía no está comprado y apuntando, el sitio
-queda inaccesible**: la URL `*.github.io` redirige al dominio y el dominio no
-resuelve.
-
-Hay dos caminos:
-
-1. **Comprar el dominio primero** (recomendado). Apunta los registros DNS a
-   GitHub Pages, ajusta `site.domain` en `src/data/site.ts` y listo.
-2. **Publicar sin dominio propio**: borra `public/CNAME`. Ojo que entonces el
-   sitio vive en `usuario.github.io/jcla_webpage/`, lo que exige configurar
-   `basePath` en `next.config.ts` y prefijar las rutas de `images.manifest.json`.
-   Por eso conviene tener el dominio antes.
+El sitio vive en **https://www.jcateliergt.com** (DNS en Squarespace, dominio
+configurado en Settings → Pages). `site.domain` en `src/data/site.ts` alimenta la
+URL canónica, el sitemap, `robots.txt` y el JSON-LD: si cambia el dominio, hay
+que cambiarlo ahí, o Google recibe canónicas que apuntan a otro sitio.
+`public/CNAME` repite el dominio; con despliegue por Actions GitHub lo ignora.
 
 ### Sobre `public/.nojekyll`
 

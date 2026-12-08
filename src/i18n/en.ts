@@ -4,14 +4,14 @@ import type { Dictionary } from "./es";
 export const en: Dictionary = {
   meta: {
     home: {
-      title: "JC Atelier | Alterations & custom tailoring in Guatemala",
+      title: "JC Atelier | Tailor & clothing alterations with home service in Guatemala",
       description:
-        "Sewing workshop with over 30 years of experience. Alterations, zipper replacement, size reduction, hems and custom tailoring. Home service available. Book your fitting on WhatsApp.",
+        "Tailor with over 30 years of craft: clothing alterations, hems, zipper replacement, jacket fitting and size reduction. Home service available. Free quotes on WhatsApp.",
     },
     services: {
-      title: "Tailoring services | JC Atelier",
+      title: "Clothing alterations: hems, zippers, fitting & resizing | JC Atelier",
       description:
-        "Alterations, zipper replacement, size reduction, machine and original hems, and custom tailoring. Book your fitting on WhatsApp.",
+        "Taking in, jacket and blazer fitting, zipper replacement, size reduction, original denim hems and custom tailoring. Ready in 2 to 4 days. Free quotes on WhatsApp.",
     },
     gallery: {
       title: "Our work | JC Atelier",
@@ -69,15 +69,15 @@ export const en: Dictionary = {
         title: "Alterations",
         short: "Adjustments that make a garment fit the way it was designed to.",
         description:
-          "Taking in, sleeves, shoulders, waists and lengths. We work on the garment you already own so it falls the way it should, respecting the original cut and finishes.",
+          "Taking in, sleeves, shoulders, waists and lengths on shirts, trousers, blazers, jackets and dresses. We work on the garment you already own so it falls the way it should, respecting the original cut and finishes.",
         bullets: ["Waist and side adjustments", "Sleeve and shoulder fitting", "Drape and length correction"],
       },
       zippers: {
         title: "Zipper replacement",
-        short: "New zippers for trousers, jackets, dresses and bags.",
+        short: "New zippers for trousers, jackets, dresses, bags and backpacks.",
         description:
           "We replace the full zipper, matching the colour and type as closely as possible to the original so the repair goes unnoticed. Invisible and jacket zippers included.",
-        bullets: ["Invisible zippers", "Jacket and trouser zippers", "Bags and accessories"],
+        bullets: ["Invisible zippers", "Jacket and trouser zippers", "Bags, backpacks and accessories"],
       },
       tallas: {
         title: "Size reduction",
@@ -179,6 +179,18 @@ export const en: Dictionary = {
         a: "We come to your home or office to take measurements and collect the garment, by appointment. It's available within our service area — message us with your area and we'll confirm.",
       },
       {
+        q: "Do you alter designer and workwear jackets?",
+        a: "Yes. We replace zippers, adjust sleeves and shoulders, and take in jackets and blazers, including designer pieces and workwear. We make sure the repair doesn't show and the garment keeps its shape.",
+      },
+      {
+        q: "Can you keep the original hem on my jeans?",
+        a: "Yes. We shorten the jeans while keeping the factory stitching and fading of the hem, so you can't tell they were cut. For dress trousers we do a blind hem.",
+      },
+      {
+        q: "Do you alter evening and prom dresses?",
+        a: "Yes. We adjust the length and fit of evening and graduation dresses. If it's for an event with a date, write to us early so we can fit in a try-on before delivery.",
+      },
+      {
         q: "What should I bring to the fitting?",
         a: "The garment, plus the shoes and underwear you'll actually wear it with. Those change the length and the drape more than you'd think, especially on trousers and dresses.",
       },
@@ -246,7 +258,7 @@ export const en: Dictionary = {
 
   footer: {
     about:
-      "Sewing workshop in Guatemala. Alterations and custom tailoring backed by more than 30 years of craft.",
+      "Tailor and sewing workshop in Guatemala. Clothing alterations and custom tailoring backed by more than 30 years of craft.",
     navTitle: "Navigation",
     contactTitle: "Contact",
     rights: "All rights reserved.",
