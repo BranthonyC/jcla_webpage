@@ -15,7 +15,7 @@ export const site = {
     displayIntl: "+502 3040-7982",
   },
 
-  instagram: "jc_chitzan_",
+  instagram: "jc_atelier.gt",
 
   experienceYears: 30,
   homeService: true,
