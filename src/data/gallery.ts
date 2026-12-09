@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n";
 
 /**
  * Portafolio. Las dimensiones vienen del manifiesto que genera
- * `npm run images`, para que el grid reserve el alto exacto y no haya
+ * `pnpm images`, para que el grid reserve el alto exacto y no haya
  * layout shift mientras cargan las fotos.
  *
  * Los textos viven aquí, junto a la imagen, en vez de en el diccionario:
@@ -34,7 +34,7 @@ export function image(slug: string): ImageAsset {
   const asset = manifest[slug as ManifestKey];
   if (!asset) {
     throw new Error(
-      `Imagen "${slug}" no está en images.manifest.json. Corre \`npm run images\`.`,
+      `Imagen "${slug}" no está en images.manifest.json. Corre \`pnpm images\`.`,
     );
   }
   return asset;

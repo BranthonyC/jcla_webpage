@@ -13,21 +13,30 @@ WhatsApp** (botón «Cotiza tu arreglo», el único en vino). No hay backend ni 
 ## Desarrollo
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
+pnpm install --frozen-lockfile
+pnpm dev           # http://localhost:3000
 ```
 
 | Comando | Qué hace |
 |---|---|
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Genera el sitio estático en `out/` |
-| `npm run lint` | ESLint |
-| `npm run images` | Re-procesa las fotos (ver *Imágenes*) |
+| `pnpm dev` | Servidor de desarrollo |
+| `pnpm build` | Genera el sitio estático en `out/` |
+| `pnpm lint` | ESLint |
+| `pnpm images` | Re-procesa las fotos (ver *Imágenes*) |
 
 Para probar exactamente lo que servirá GitHub Pages:
 
 ```bash
-npm run build && npx serve out
+pnpm build && python3 -m http.server 3000 -d out
+```
+
+El proyecto usa pnpm (versión fijada en `packageManager`) sobre Node ≥22. La
+política de supply chain vive en `pnpm-workspace.yaml`: no se instalan versiones
+con menos de 7 días de publicadas y ningún paquete corre build scripts salvo que
+se apruebe en `allowBuilds`. Antes de cerrar un cambio de dependencias:
+
+```bash
+pnpm audit --audit-level high
 ```
 
 ## Dónde se edita cada cosa
@@ -108,7 +117,7 @@ Con `output: "export"`, `next/image` corre con `unoptimized: true` y no
 redimensiona nada en tiempo de ejecución. Por eso las fotos se pre-procesan:
 
 ```bash
-npm run images
+pnpm images
 ```
 
 El script lee `images/projects2/`, emite WebP en dos anchos a `public/images/` y
@@ -126,7 +135,7 @@ git checkout 280de1a -- images/
 El script te recuerda este comando si el directorio no existe.
 
 Para agregar fotos nuevas: ponlas en `images/projects2/`, añádelas a `SOURCES` en
-`scripts/optimize-images.mjs`, corre `npm run images` y registra el slug en
+`scripts/optimize-images.mjs`, corre `pnpm images` y registra el slug en
 `src/data/gallery.ts` con su `title` (el pie de foto del carrusel, dos o tres
 palabras) y su `alt` (la descripción larga para lectores de pantalla).
 

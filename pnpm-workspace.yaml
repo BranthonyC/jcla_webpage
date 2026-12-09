@@ -1,0 +1,15 @@
+# Política de supply chain (Estándar de Seguridad para Ingeniería).
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+blockExoticSubdeps: true
+auditLevel: high
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+verifyStoreIntegrity: true
+preferFrozenLockfile: true
+
+# Build scripts explícitamente denegados. unrs-resolver (vía eslint-config-next)
+# solo tiene un postinstall de respaldo que descarga el binding nativo si falta;
+# el binding ya llega como optionalDependency por plataforma.
+allowBuilds:
+  unrs-resolver: false

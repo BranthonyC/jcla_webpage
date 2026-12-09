@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
  *
  * - `output: "export"` produce `out/` con HTML plano por ruta.
  * - `images.unoptimized` es obligatorio en export: no hay servidor que
- *   redimensione, por eso las fotos se pre-procesan con `npm run images`.
+ *   redimensione, por eso las fotos se pre-procesan con `pnpm images`.
  * - `trailingSlash` hace que /servicios resuelva a /servicios/index.html,
  *   que es lo único que Pages sabe servir.
  */
