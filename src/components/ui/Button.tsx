@@ -7,8 +7,9 @@ type Variant = "primary" | "outline" | "ghost" | "whatsapp";
 type Size = "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
+  /* El único color de la página: el vino queda reservado para «Cotiza tu arreglo». */
   primary:
-    "bg-brand-700 text-cream-50 hover:bg-brand-800 active:bg-brand-900 shadow-sm hover:shadow-md",
+    "bg-wine text-white hover:bg-wine-dark active:bg-wine-dark shadow-sm hover:shadow-md",
   outline:
     "border border-brand-700/25 text-brand-800 bg-transparent hover:bg-brand-50 hover:border-brand-700/45",
   ghost: "text-brand-800 hover:bg-brand-50",

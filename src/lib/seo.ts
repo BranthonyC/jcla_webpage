@@ -49,6 +49,35 @@ export function buildMetadata(locale: Locale, page: PageKey): Metadata {
   };
 }
 
+/**
+ * Metadatos de las páginas del blog. Solo existen en español, así que no
+ * llevan `hreflang`: declararlos apuntaría a páginas en inglés inexistentes.
+ */
+export function blogMetadata(title: string, description: string, pathname: string, imagePath?: string): Metadata {
+  const images = [{ url: imagePath ?? OG_IMAGE, alt: title }];
+
+  return {
+    metadataBase: new URL(site.url),
+    title,
+    description,
+    alternates: { canonical: pathname },
+    icons: {
+      icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+      apple: "/apple-touch-icon.png",
+    },
+    openGraph: {
+      type: imagePath ? "article" : "website",
+      siteName: site.name,
+      locale: "es_GT",
+      url: pathname,
+      title,
+      description,
+      images,
+    },
+    twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },
+  };
+}
+
 /** Días en el formato que espera schema.org. */
 const SCHEMA_DAYS: Record<string, string> = {
   monday: "Monday",

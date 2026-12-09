@@ -29,7 +29,17 @@ const NAV_PAGES: Array<{
 export function Navbar({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const pathname = usePathname();
-  const current = pageKeyFromPathname(pathname ?? "/");
+  const onBlog = (pathname ?? "").startsWith("/blog");
+  const current = onBlog ? null : pageKeyFromPathname(pathname ?? "/");
+  /* El blog solo existe en español, así que no entra en el mapa de rutas por idioma. */
+  const links = [
+    ...NAV_PAGES.map(({ key, label }) => ({
+      href: path(key, locale),
+      text: dict.nav[label],
+      active: current === key,
+    })),
+    ...(locale === "es" ? [{ href: "/blog/", text: dict.nav.blog, active: onBlog }] : []),
+  ];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -67,7 +77,7 @@ export function Navbar({ locale }: { locale: Locale }) {
           /* Sin desenfoque con el menú abierto: backdrop-filter convertiría al header
              en bloque contenedor del panel fijo y lo dejaría sin altura. */
           open ? "bg-cream-100" : "bg-cream-100/85 backdrop-blur-md",
-          scrolled ? "shadow-[0_1px_0_0_rgba(107,31,36,0.12)]" : "shadow-none",
+          scrolled ? "shadow-[0_1px_0_0_rgba(0,0,0,0.1)]" : "shadow-none",
         )}
       >
         <div className="container-page flex h-full items-center justify-between gap-6">
@@ -87,19 +97,19 @@ export function Navbar({ locale }: { locale: Locale }) {
             aria-label={dict.nav.menu}
             className="hidden items-center gap-1 lg:flex"
           >
-            {NAV_PAGES.map(({ key, label }) => (
+            {links.map(({ href, text, active }) => (
               <Link
-                key={key}
-                href={path(key, locale)}
-                aria-current={current === key ? "page" : undefined}
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "rounded-full px-4 py-2 text-[0.95rem] transition-colors",
-                  current === key
+                  active
                     ? "font-medium text-brand-700"
                     : "text-ink-soft hover:bg-brand-50 hover:text-brand-800",
                 )}
               >
-                {dict.nav[label]}
+                {text}
               </Link>
             ))}
           </nav>
@@ -112,8 +122,8 @@ export function Navbar({ locale }: { locale: Locale }) {
               target="_blank"
               rel="noopener noreferrer"
               className={
-                "hidden h-11 items-center gap-2 rounded-full bg-brand-700 px-5 font-display " +
-                "text-[0.9rem] font-medium text-cream-50 transition-colors hover:bg-brand-800 sm:inline-flex"
+                "hidden h-11 items-center gap-2 rounded-full bg-wine px-5 font-display " +
+                "text-[0.9rem] font-medium text-white transition-colors hover:bg-wine-dark sm:inline-flex"
               }
             >
               <Icon name="whatsapp" size={18} />
@@ -149,18 +159,18 @@ export function Navbar({ locale }: { locale: Locale }) {
           aria-label={dict.nav.menu}
           className="container-page flex flex-col py-6"
         >
-          {NAV_PAGES.map(({ key, label }) => (
+          {links.map(({ href, text, active }) => (
             <Link
-              key={key}
-              href={path(key, locale)}
+              key={href}
+              href={href}
               onClick={() => setOpen(false)}
-              aria-current={current === key ? "page" : undefined}
+              aria-current={active ? "page" : undefined}
               className={cn(
                 "flex items-center justify-between border-b border-brand-700/10 py-5 font-display text-2xl",
-                current === key ? "font-semibold text-brand-700" : "text-ink",
+                active ? "font-semibold text-brand-700" : "text-ink",
               )}
             >
-              {dict.nav[label]}
+              {text}
               <Icon name="arrowRight" size={20} className="text-brand-600" />
             </Link>
           ))}
@@ -170,7 +180,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-8 inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-brand-700 font-display text-lg font-medium text-cream-50"
+            className="mt-8 inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-wine font-display text-lg font-medium text-white"
           >
             <Icon name="whatsapp" size={22} />
             {dict.nav.cta}

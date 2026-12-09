@@ -1,32 +1,38 @@
 @import "tailwindcss";
 
 /**
- * Paleta derivada del flyer de JC Atelier: vino profundo sobre crema.
- * `brand-700` es el color de la marca; el resto de la escala se construyó
- * alrededor para tener hover, bordes y fondos sin salirse del tono.
+ * Paleta en blanco y negro (rediseño de diciembre 2026).
+ *
+ * La escala `brand-*` se volvió neutra para que todos los componentes que ya
+ * la usan pasen a negro y grises sin tocarlos uno por uno. El vino de la
+ * marca queda solo en `wine`, reservado para el botón principal
+ * («Cotiza tu arreglo»): así es lo único con color en la página.
  */
 @theme {
-  --color-brand-50: #fdf6f6;
-  --color-brand-100: #f8e9ea;
-  --color-brand-200: #eeccce;
-  --color-brand-300: #dfa5a8;
-  --color-brand-400: #c86f74;
-  --color-brand-500: #ab454c;
-  --color-brand-600: #8c2c33;
-  --color-brand-700: #6b1f24;
-  --color-brand-800: #501619;
-  --color-brand-900: #391012;
+  --color-brand-50: #f5f5f5;
+  --color-brand-100: #ebebeb;
+  --color-brand-200: #d4d4d4;
+  --color-brand-300: #a3a3a3;
+  --color-brand-400: #737373;
+  --color-brand-500: #525252;
+  --color-brand-600: #404040;
+  --color-brand-700: #111111;
+  --color-brand-800: #0a0a0a;
+  --color-brand-900: #000000;
 
-  --color-cream-50: #fdfbf9;
-  --color-cream-100: #faf8f6;
-  --color-cream-200: #f3ede8;
-  --color-cream-300: #e7ddd5;
+  --color-wine: #6b1f24;
+  --color-wine-dark: #501619;
 
-  --color-ink: #1c1614;
-  --color-ink-soft: #5c524e;
-  --color-ink-faint: #8b807b;
+  --color-cream-50: #ffffff;
+  --color-cream-100: #ffffff;
+  --color-cream-200: #f5f5f5;
+  --color-cream-300: #e5e5e5;
 
-  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #111111;
+  --color-ink-soft: #525252;
+  --color-ink-faint: #6b6b6b;
+
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Altura del header fijo; la usan el scroll-margin y el padding del hero. */

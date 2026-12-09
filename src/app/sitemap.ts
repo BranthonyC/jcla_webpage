@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { locales, pageKeys } from "@/i18n";
 import { absoluteUrl } from "@/lib/seo";
+import { site } from "@/data/site";
+import { posts } from "@/data/blog";
 
 /**
  * Sitemap con alternates por idioma: cada URL declara sus dos versiones,
@@ -14,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const languages = (page: (typeof pageKeys)[number]) =>
     Object.fromEntries(locales.map((locale) => [locale, absoluteUrl(page, locale)]));
 
-  return pageKeys.flatMap((page) =>
+  const pages = pageKeys.flatMap((page) =>
     locales.map((locale) => ({
       url: absoluteUrl(page, locale),
       lastModified: new Date(),
@@ -23,4 +25,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: languages(page) },
     })),
   );
+
+  /* El blog solo existe en español: sin alternates de idioma. */
+  const blog = ["/blog/", ...posts.map((p) => `/blog/${p.slug}/`)].map((pathname) => ({
+    url: `${site.url}${pathname}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...pages, ...blog];
 }

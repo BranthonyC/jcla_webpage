@@ -1,4 +1,4 @@
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import type { ReactNode } from "react";
 import { getDictionary, type Locale } from "@/i18n";
 import { Analytics } from "@/components/Analytics";
@@ -8,10 +8,10 @@ import { WhatsAppFab } from "./WhatsAppFab";
 
 /* `next/font` descarga y auto-hospeda las fuentes en build, así que
    funcionan en el export estático sin pedirle nada a Google en runtime. */
-const poppins = Poppins({
+const interTight = Inter_Tight({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable: "--font-poppins",
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -30,7 +30,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
   const dict = getDictionary(locale);
 
   return (
-    <html lang={locale} className={`${poppins.variable} ${inter.variable}`}>
+    <html lang={locale} className={`${interTight.variable} ${inter.variable}`}>
       <body id="top" className="min-h-dvh antialiased">
         <a
           href="#contenido"

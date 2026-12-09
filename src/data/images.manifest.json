@@ -138,5 +138,47 @@
     "width": 1600,
     "height": 1143,
     "widthSmall": 800
+  },
+  "ig-detalle-mezclilla": {
+    "src": "/images/instagram/ig-detalle-mezclilla.webp",
+    "srcSmall": "/images/instagram/ig-detalle-mezclilla-sm.webp",
+    "width": 810,
+    "height": 1012,
+    "widthSmall": 600
+  },
+  "ig-post-malone": {
+    "src": "/images/instagram/ig-post-malone.webp",
+    "srcSmall": "/images/instagram/ig-post-malone-sm.webp",
+    "width": 1047,
+    "height": 1396,
+    "widthSmall": 600
+  },
+  "ig-fuerza-regida": {
+    "src": "/images/instagram/ig-fuerza-regida.webp",
+    "srcSmall": "/images/instagram/ig-fuerza-regida-sm.webp",
+    "width": 640,
+    "height": 909,
+    "widthSmall": 600
+  },
+  "ig-jeans-grafiteados": {
+    "src": "/images/instagram/ig-jeans-grafiteados.webp",
+    "srcSmall": "/images/instagram/ig-jeans-grafiteados-sm.webp",
+    "width": 1080,
+    "height": 1440,
+    "widthSmall": 600
+  },
+  "ig-chaqueta-indigo": {
+    "src": "/images/instagram/ig-chaqueta-indigo.webp",
+    "srcSmall": "/images/instagram/ig-chaqueta-indigo-sm.webp",
+    "width": 1200,
+    "height": 568,
+    "widthSmall": 600
+  },
+  "ig-high-society": {
+    "src": "/images/instagram/ig-high-society.webp",
+    "srcSmall": "/images/instagram/ig-high-society-sm.webp",
+    "width": 1080,
+    "height": 1350,
+    "widthSmall": 600
   }
 }

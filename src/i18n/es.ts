@@ -32,7 +32,8 @@ export const es = {
     services: "Servicios",
     gallery: "Nuestro trabajo",
     about: "Nosotros",
-    cta: "Agendar fitting",
+    cta: "Cotiza tu arreglo",
+    blog: "Blog",
     menu: "Menú",
     close: "Cerrar",
     openMenu: "Abrir menú de navegación",
@@ -41,13 +42,14 @@ export const es = {
 
   hero: {
     eyebrow: "Sastrería y arreglos de ropa · Guatemala",
-    title: "Tu ropa, hecha a tu medida.",
+    title: "Arreglos de ropa que no se notan.",
     subtitle:
-      "Más de 30 años de experiencia ajustando y confeccionando prendas. Alteraciones precisas y acabados profesionales para que cada prenda se adapte perfectamente a ti, conservando su estilo y apariencia original. Servicio a domicilio disponible con previa coordinación.",
-    ctaPrimary: "Agendar mi fitting",
+      "Ajustes y entalles, cambio de zipper, reducción de talla y ruedo original de jeans. Recogemos tu prenda a domicilio o nos la envías, y te la devolvemos lista.",
+    credentials: "30 años de oficio, con trabajos para artistas como Post Malone y Fuerza Regida.",
+    ctaPrimary: "Cotiza tu arreglo",
     ctaSecondary: "Ver servicios",
     imageAlt:
-      "El sastre de JC Atelier ajustando un pantalón de mezclilla en su máquina, frente al muro de conos de hilo del taller",
+      "Detalle de una prenda de mezclilla con zipper y herrajes mientras se trabaja en el taller",
   },
 
   trust: {
@@ -66,10 +68,11 @@ export const es = {
     subtitle:
       "Desde un ruedo hasta una prenda completa. Si no ves lo que necesitas, pregúntanos por WhatsApp.",
     ctaCard: "Consultar por WhatsApp",
+    ctaSection: "Cotiza con una foto",
     items: {
       alteraciones: {
         title: "Alteraciones",
-        short: "Ajustes que hacen que una prenda te quede como fue pensada.",
+        short: "Entalles y ajustes en camisas, pantalones, sacos, chumpas y vestidos.",
         description:
           "Entalles, mangas, hombros, cinturas y largos en camisas, pantalones, sacos, chumpas y vestidos. Trabajamos sobre la prenda que ya tienes para que caiga como debe, respetando el corte y los acabados originales.",
         bullets: ["Entalle de cintura y costados", "Ajuste de mangas y hombros", "Corrección de caída y largo"],
@@ -107,20 +110,20 @@ export const es = {
 
   how: {
     eyebrow: "Cómo funciona",
-    title: "Tres pasos y listo",
-    subtitle: "Sin formularios largos ni visitas en balde. Empieza con un mensaje.",
+    title: "Tu prenda va y vuelve sin que salgas de casa",
+    subtitle: "Todo empieza con una foto por WhatsApp.",
     steps: [
       {
-        title: "Escríbenos por WhatsApp",
-        body: "Cuéntanos qué prenda es y qué necesitas. Si puedes, manda una foto: con eso te damos una idea de precio y tiempo el mismo día.",
+        title: "Cotiza con una foto",
+        body: "Mándanos la prenda por WhatsApp y cuéntanos qué necesitas. Te damos precio y tiempo el mismo día.",
       },
       {
-        title: "Agenda tu fitting",
-        body: "Coordinamos una cita para tomar medidas y ver la prenda puesta. Puede ser en el taller o a domicilio, si estás dentro del área de cobertura.",
+        title: "La recogemos o nos la envías",
+        body: "Recolección a domicilio en nuestra área de cobertura, o envíala tú desde cualquier lugar de Guatemala. Si el arreglo lo pide, tomamos medidas en tu casa.",
       },
       {
-        title: "Recibe tu prenda",
-        body: "Hacemos el trabajo y te avisamos cuando esté lista. Si algo no cae como esperabas, lo ajustamos.",
+        title: "Te la devolvemos lista",
+        body: "El envío de regreso va incluido. Si algo no cae como esperabas, lo ajustamos.",
       },
     ],
   },
@@ -158,10 +161,36 @@ export const es = {
     cta: "Conversemos por WhatsApp",
   },
 
-  testimonials: {
-    eyebrow: "Clientes",
-    title: "Lo que dicen",
-    empty: "Estamos reuniendo reseñas de nuestros clientes en Guatemala.",
+
+  trajectory: {
+    eyebrow: "Trayectoria",
+    title: "Del patrón a la gira",
+    subtitle:
+      "Treinta años de patronaje y confección entre Los Ángeles y Guatemala. El mismo oficio con el que ahora ajustamos tu ropa.",
+    creditsLabel: "También ha confeccionado para",
+    credits: ["Post Malone", "Fuerza Regida", "The Mysterious Benedict Society", "High Society Beverly Hills", "Holdat", "Ass Pizza"],
+    featured: {
+      postMalone: {
+        title: "Outfit de gira · Post Malone*",
+        body: "Patrón, muestra y confección por JC Atelier. Diseño y bordado de High Society, Beverly Hills.",
+        alt: "Post Malone en concierto con el outfit de gira",
+        href: "/blog/outfit-gira-post-malone/",
+      },
+      fuerzaRegida: {
+        title: "Chalecos de cuero · Fuerza Regida*",
+        body: "Costura y acabados en cuero por JC Atelier.",
+        alt: "Integrante de Fuerza Regida en el escenario con chaleco de cuero",
+        href: "/blog/outfits-fuerza-regida/",
+      },
+    },
+    moreTitle: "Más trabajos del taller",
+    more: {
+      jeans: { title: "Jeans grafiteados · Ass Pizza", alt: "Jeans grafiteados en tonos rosa, verde y negro sobre un maniquí" },
+      indigo: { title: "Chaqueta índigo", alt: "Chaqueta de mezclilla índigo con pespunte blanco, colgada en el taller" },
+      highSociety: { title: "Pieza para High Society", alt: "Detalle de una prenda verde con forro menta y zipper" },
+    },
+    readMore: "Leer la historia",
+    blogLink: "Lee las historias en el blog",
   },
 
   faq: {
@@ -193,7 +222,7 @@ export const es = {
         a: "Sí. Ajustamos el largo y el entalle de vestidos de fiesta y de graduación. Si es para un evento con fecha, escríbenos con tiempo para incluir una prueba antes de la entrega.",
       },
       {
-        q: "¿Qué llevo al fitting?",
+        q: "¿Qué llevo a la prueba?",
         a: "La prenda, y los zapatos y la ropa interior con los que la vas a usar. Eso cambia el largo y la caída más de lo que parece, sobre todo en pantalón y vestido.",
       },
       {
@@ -208,13 +237,13 @@ export const es = {
   },
 
   fitting: {
-    eyebrow: "Agenda tu cita",
-    title: "Solicita tu fitting",
+    eyebrow: "Arma tu mensaje",
+    title: "Cotiza tu arreglo",
     subtitle:
       "Arma tu mensaje y te abrimos WhatsApp con todo escrito. Solo le das enviar.",
     serviceLabel: "¿Qué necesitas?",
     garmentLabel: "¿Qué prenda es?",
-    modeLabel: "¿Dónde prefieres el fitting?",
+    modeLabel: "¿Cómo nos llega tu prenda?",
     submit: "Abrir WhatsApp",
     note: "Te respondemos en horario de atención. No guardamos tus datos: el mensaje va directo a WhatsApp.",
     garments: [
@@ -228,8 +257,8 @@ export const es = {
       "Otra prenda",
     ],
     modes: {
-      studio: "En el taller",
-      home: "A domicilio",
+      studio: "La llevo o la envío",
+      home: "Recolección a domicilio",
     },
   },
 
@@ -266,15 +295,18 @@ export const es = {
     contactTitle: "Contacto",
     rights: "Todos los derechos reservados.",
     backToTop: "Volver arriba",
+    credit: "Sitio web por",
+    disclaimer:
+      "* Las fotos y los nombres de artistas y marcas se muestran como referencia del trabajo de patronaje y confección realizado por JC Atelier. Pertenecen a sus respectivos dueños, y su mención no implica patrocinio ni respaldo.",
   },
 
   whatsapp: {
     /** El mensaje va en primera persona del cliente: convierte mucho mejor. */
     generic: "Hola JC Atelier, vi su sitio web y quiero hacerles una consulta.",
-    fittingIntro: "Hola JC Atelier, quiero agendar un fitting.",
+    fittingIntro: "Hola JC Atelier, quiero cotizar un arreglo.",
     serviceField: "Servicio",
     garmentField: "Prenda",
-    modeField: "Modalidad",
+    modeField: "Entrega",
     serviceInquiry: (service: string) =>
       `Hola JC Atelier, me interesa el servicio de ${service}. ¿Me pueden dar más información?`,
     galleryInquiry: "Hola JC Atelier, vi su portafolio y quiero algo parecido. ¿Podemos conversar?",

@@ -3,8 +3,8 @@
 Sitio web de JC Atelier — taller de costura en Guatemala. Alteraciones y confección
 a medida, con más de 30 años de oficio.
 
-El objetivo del sitio es uno solo: que el visitante **solicite un fitting por
-WhatsApp**. No hay backend ni formularios que envíen datos a ningún lado.
+El objetivo del sitio es uno solo: que el visitante **cotice su arreglo por
+WhatsApp** (botón «Cotiza tu arreglo», el único en vino). No hay backend ni formularios que envíen datos a ningún lado.
 
 - **Español** en la raíz (`/`), **inglés** bajo `/en`
 - Next.js con export estático, publicado en GitHub Pages
@@ -39,7 +39,8 @@ npm run build && npx serve out
 | Textos en inglés | `src/i18n/en.ts` |
 | Servicios (orden, icono, foto) | `src/data/services.ts` |
 | Fotos del portafolio y sus descripciones | `src/data/gallery.ts` |
-| Reseñas de clientes | `src/data/testimonials.ts` |
+| Historias del blog (solo español, `/blog/`) | `src/data/blog.ts` |
+| Fotos de Instagram (trayectoria, blog, hero) | `public/images/instagram/` + `src/data/images.manifest.json` |
 | Colores y tipografías | `src/app/globals.css` |
 | Rutas de cada idioma | `src/i18n/routes.ts` |
 
@@ -47,10 +48,12 @@ npm run build && npx serve out
 diccionario. Si agregas una clave ahí y olvidas traducirla, **el build falla**:
 `en.ts` está tipado contra `es.ts`.
 
-### Reseñas
+### Fotos de artistas
 
-`src/data/testimonials.ts` está vacío a propósito y la sección no se renderiza
-mientras lo esté. Se activa sola al agregar la primera reseña real.
+Las fotos de artistas (trayectoria y blog) vienen del Instagram @jc_atelier.gt y
+se muestran como **referencia del trabajo**: los títulos llevan `*` y la nota está
+en el footer (`footer.disclaimer`). Si alguien reclama, se quita la foto en
+`TrajectorySection.tsx` y en el `image` del post en `src/data/blog.ts`.
 
 ## Cómo está armado el i18n
 
