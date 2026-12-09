@@ -30,7 +30,8 @@ export const en: Dictionary = {
     services: "Services",
     gallery: "Our work",
     about: "About",
-    cta: "Book a fitting",
+    cta: "Get a quote",
+    blog: "Blog",
     menu: "Menu",
     close: "Close",
     openMenu: "Open navigation menu",
@@ -39,13 +40,14 @@ export const en: Dictionary = {
 
   hero: {
     eyebrow: "Tailoring & alterations · Guatemala",
-    title: "Clothes that actually fit you.",
+    title: "Alterations nobody will notice.",
     subtitle:
-      "Over 30 years altering and making garments. Alterations you notice in how it fits, not in the stitching. Home service available by appointment.",
-    ctaPrimary: "Book my fitting",
+      "Taking in and fitting, zipper replacement, size reduction and original denim hems. We pick up your garment at home or you send it to us, and we bring it back ready.",
+    credentials: "30 years of craft, with work for artists like Post Malone and Fuerza Regida.",
+    ctaPrimary: "Get a quote",
     ctaSecondary: "See services",
     imageAlt:
-      "JC Atelier's tailor altering a pair of jeans at his machine, in front of the workshop's wall of thread cones",
+      "Close-up of a denim garment with zipper and hardware being worked on in the workshop",
   },
 
   trust: {
@@ -64,10 +66,11 @@ export const en: Dictionary = {
     subtitle:
       "From a simple hem to a full garment. If you don't see what you need, just ask on WhatsApp.",
     ctaCard: "Ask on WhatsApp",
+    ctaSection: "Get a quote with a photo",
     items: {
       alteraciones: {
         title: "Alterations",
-        short: "Adjustments that make a garment fit the way it was designed to.",
+        short: "Taking in and fitting for shirts, trousers, blazers, jackets and dresses.",
         description:
           "Taking in, sleeves, shoulders, waists and lengths on shirts, trousers, blazers, jackets and dresses. We work on the garment you already own so it falls the way it should, respecting the original cut and finishes.",
         bullets: ["Waist and side adjustments", "Sleeve and shoulder fitting", "Drape and length correction"],
@@ -105,20 +108,20 @@ export const en: Dictionary = {
 
   how: {
     eyebrow: "How it works",
-    title: "Three steps and you're done",
-    subtitle: "No long forms, no wasted trips. It starts with a message.",
+    title: "Your garment comes and goes without you leaving home",
+    subtitle: "It all starts with a photo on WhatsApp.",
     steps: [
       {
-        title: "Message us on WhatsApp",
-        body: "Tell us what the garment is and what you need. Send a photo if you can — that's usually enough for us to give you a price and a timeframe the same day.",
+        title: "Get a quote with a photo",
+        body: "Send us the garment on WhatsApp and tell us what you need. We'll give you a price and a timeframe the same day.",
       },
       {
-        title: "Book your fitting",
-        body: "We set a time to take measurements and see the garment on you. Either at the workshop or at your place, if you're within our service area.",
+        title: "We pick it up or you send it",
+        body: "Home pickup within our service area, or send it from anywhere in Guatemala. If the alteration calls for it, we take measurements at your place.",
       },
       {
-        title: "Pick up your garment",
-        body: "We do the work and let you know when it's ready. If anything doesn't sit the way you expected, we adjust it.",
+        title: "We bring it back ready",
+        body: "Return delivery is included. If anything doesn't sit the way you expected, we adjust it.",
       },
     ],
   },
@@ -156,10 +159,36 @@ export const en: Dictionary = {
     cta: "Let's talk on WhatsApp",
   },
 
-  testimonials: {
-    eyebrow: "Clients",
-    title: "What people say",
-    empty: "We're gathering reviews from our clients in Guatemala.",
+
+  trajectory: {
+    eyebrow: "Track record",
+    title: "From pattern to tour",
+    subtitle:
+      "Thirty years of pattern making and sewing between Los Angeles and Guatemala. The same craft we now use to alter your clothes.",
+    creditsLabel: "Has also made garments for",
+    credits: ["Post Malone", "Fuerza Regida", "The Mysterious Benedict Society", "High Society Beverly Hills", "Holdat", "Ass Pizza"],
+    featured: {
+      postMalone: {
+        title: "Tour outfit · Post Malone*",
+        body: "Pattern, sample and sewing by JC Atelier. Design and embroidery by High Society, Beverly Hills.",
+        alt: "Post Malone performing in his tour outfit",
+        href: "/blog/outfit-gira-post-malone/",
+      },
+      fuerzaRegida: {
+        title: "Leather vests · Fuerza Regida*",
+        body: "Leather sewing and finishing by JC Atelier.",
+        alt: "Fuerza Regida member on stage wearing a leather vest",
+        href: "/blog/outfits-fuerza-regida/",
+      },
+    },
+    moreTitle: "More from the workshop",
+    more: {
+      jeans: { title: "Graffiti jeans · Ass Pizza", alt: "Graffiti jeans in pink, green and black on a mannequin" },
+      indigo: { title: "Indigo jacket", alt: "Indigo denim jacket with white topstitching, hanging in the workshop" },
+      highSociety: { title: "Piece for High Society", alt: "Detail of a green garment with mint lining and a zipper" },
+    },
+    readMore: "Read the story",
+    blogLink: "Read the stories on our blog (in Spanish)",
   },
 
   faq: {
@@ -191,7 +220,7 @@ export const en: Dictionary = {
         a: "Yes. We adjust the length and fit of evening and graduation dresses. If it's for an event with a date, write to us early so we can fit in a try-on before delivery.",
       },
       {
-        q: "What should I bring to the fitting?",
+        q: "What should I bring to the try-on?",
         a: "The garment, plus the shoes and underwear you'll actually wear it with. Those change the length and the drape more than you'd think, especially on trousers and dresses.",
       },
       {
@@ -206,12 +235,12 @@ export const en: Dictionary = {
   },
 
   fitting: {
-    eyebrow: "Book your appointment",
-    title: "Request your fitting",
+    eyebrow: "Put your message together",
+    title: "Get a quote",
     subtitle: "Put your message together and we'll open WhatsApp with it written out. Just hit send.",
     serviceLabel: "What do you need?",
     garmentLabel: "What garment is it?",
-    modeLabel: "Where would you like the fitting?",
+    modeLabel: "How will your garment reach us?",
     submit: "Open WhatsApp",
     note: "We reply during business hours. We don't store your details — the message goes straight to WhatsApp.",
     garments: [
@@ -225,8 +254,8 @@ export const en: Dictionary = {
       "Something else",
     ],
     modes: {
-      studio: "At the workshop",
-      home: "At my place",
+      studio: "I'll bring or send it",
+      home: "Home pickup",
     },
   },
 
@@ -263,14 +292,17 @@ export const en: Dictionary = {
     contactTitle: "Contact",
     rights: "All rights reserved.",
     backToTop: "Back to top",
+    credit: "Website by",
+    disclaimer:
+      "* Photos and names of artists and brands are shown as a reference of the pattern making and sewing done by JC Atelier. They belong to their respective owners, and mentioning them does not imply sponsorship or endorsement.",
   },
 
   whatsapp: {
     generic: "Hi JC Atelier, I saw your website and I'd like to ask you something.",
-    fittingIntro: "Hi JC Atelier, I'd like to book a fitting.",
+    fittingIntro: "Hi JC Atelier, I'd like a quote for an alteration.",
     serviceField: "Service",
     garmentField: "Garment",
-    modeField: "Fitting",
+    modeField: "Delivery",
     serviceInquiry: (service: string) =>
       `Hi JC Atelier, I'm interested in your ${service} service. Could you tell me more?`,
     galleryInquiry: "Hi JC Atelier, I saw your portfolio and I'd like something similar. Can we talk?",

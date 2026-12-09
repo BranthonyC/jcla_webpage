@@ -3,6 +3,7 @@ import { services } from "@/data/services";
 import { getDictionary, type Locale } from "@/i18n";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Photo } from "@/components/ui/Photo";
 import { Section } from "@/components/ui/Section";
@@ -33,6 +34,28 @@ export function ServicesSection({
         as={as}
       />
 
+      {!detailed && (
+        <>
+          <ul className="mx-auto mt-12 max-w-4xl divide-y divide-cream-300 border-y border-cream-300">
+            {services.map((service) => {
+              const copy = dict.services.items[service.id];
+              return (
+                <li key={service.id} className="grid gap-1 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] sm:items-baseline sm:gap-8">
+                  <h3 className="font-display text-xl font-semibold text-ink">{copy.title}</h3>
+                  <p className="text-[0.95rem] leading-relaxed text-ink-soft">{copy.short}</p>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-10 flex justify-center">
+            <ButtonLink href={whatsappUrl(dict.whatsapp.fittingIntro)} size="lg" icon="whatsapp" className="w-full sm:w-auto">
+              {dict.services.ctaSection}
+            </ButtonLink>
+          </div>
+        </>
+      )}
+
+      {detailed && (
       <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => {
           const copy = dict.services.items[service.id];
@@ -103,6 +126,7 @@ export function ServicesSection({
           );
         })}
       </div>
+      )}
     </Section>
   );
 }

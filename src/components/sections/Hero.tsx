@@ -1,5 +1,4 @@
 import { image } from "@/data/gallery";
-import { site } from "@/data/site";
 import { getDictionary, path, type Locale } from "@/i18n";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { ButtonLink } from "@/components/ui/Button";
@@ -12,14 +11,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
   return (
     <section className="relative overflow-hidden bg-cream-100">
-      {/* Mancha de color que empuja la vista hacia la foto. Va muy diluida
-          y desplazada hacia abajo para no teñir el borde del header. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-48 top-24 h-[36rem] w-[36rem] rounded-full bg-brand-100/45 blur-3xl"
-      />
-
-      <div className="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+      <div className="container-page relative grid items-center gap-10 pb-16 pt-6 sm:py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
         <div className="lg:col-span-6">
           <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">
             {dict.hero.eyebrow}
@@ -57,26 +49,20 @@ export function Hero({ locale }: { locale: Locale }) {
             </ButtonLink>
           </div>
 
-          <p className="mt-7 flex items-center gap-2.5 text-sm text-ink-faint">
-            <Icon name="check" size={17} className="shrink-0 text-brand-600" />
-            <span>
-              <strong className="font-semibold text-ink-soft">
-                +{site.experienceYears} {dict.trust.experience}
-              </strong>
-              {" · "}
-              {dict.trust.homeService} ({dict.trust.homeServiceNote.toLowerCase()})
-            </span>
+          <p className="mt-7 flex items-start gap-2.5 text-sm text-ink-faint">
+            <Icon name="check" size={17} className="mt-0.5 shrink-0 text-brand-600" />
+            <span>{dict.hero.credentials}</span>
           </p>
         </div>
 
-        <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-3xl shadow-xl ring-1 ring-brand-900/10">
+        <div className="order-first lg:order-none lg:col-span-6">
+          <div className="relative overflow-hidden rounded-3xl ring-1 ring-brand-900/10">
             <Photo
-              asset={image("taller")}
+              asset={image("ig-detalle-mezclilla")}
               alt={dict.hero.imageAlt}
               sizes="(min-width: 1024px) 46vw, 100vw"
               priority
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/3] w-full object-cover object-[center_40%] lg:aspect-[4/5]"
             />
           </div>
         </div>

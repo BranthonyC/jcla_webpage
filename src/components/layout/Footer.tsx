@@ -11,7 +11,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   return (
-    <footer className="bg-brand-800 text-cream-100">
+    <footer className="border-t border-white/10 bg-brand-800 pb-[5.5rem] text-cream-100 md:pb-0">
       <div className="container-page py-16 sm:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -57,6 +57,12 @@ export function Footer({ locale }: { locale: Locale }) {
                   </Link>
                 </li>
               ))}
+              {/* El blog solo existe en español. */}
+              <li>
+                <Link href="/blog/" className="text-[0.95rem] text-cream-100/80 transition-colors hover:text-white">
+                  {dict.nav.blog}
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -85,17 +91,35 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream-100/12 pt-8 text-sm text-cream-100/55 sm:flex-row">
+        <p className="mt-14 max-w-4xl border-t border-cream-100/12 pt-8 text-xs leading-relaxed text-cream-100/55">
+          {dict.footer.disclaimer}
+        </p>
+
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 text-sm text-cream-100/55 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {site.name}. {dict.footer.rights}
           </p>
-          <a
-            href="#top"
-            className="inline-flex items-center gap-2 transition-colors hover:text-white"
-          >
-            <Icon name="arrowUp" size={16} />
-            {dict.footer.backToTop}
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {/* Firma de Coders Atelier, como en los demás sitios del estudio. Texto de marca,
+                no de palabra clave, y sin "noreferrer" para que se vea de dónde llega la visita. */}
+            <a
+              href="https://codersatelier.com/servicios/paginas-web-guatemala"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1.5 py-2 transition-colors hover:text-white"
+            >
+              {dict.footer.credit}
+              <svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" className="shrink-0">
+                <rect width="32" height="32" rx="7" fill="#141301" />
+                <path d="M12 10.5 7 16l5 5.5M20 10.5l5 5.5-5 5.5M17.5 9l-3 14" fill="none" stroke="#FCCA46" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="font-semibold tracking-wide text-cream-100/80">Coders Atelier</span>
+            </a>
+            <a href="#top" className="inline-flex items-center gap-2 py-2 transition-colors hover:text-white">
+              <Icon name="arrowUp" size={16} />
+              {dict.footer.backToTop}
+            </a>
+          </div>
         </div>
       </div>
     </footer>
