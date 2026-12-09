@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { TrajectorySection } from "@/components/sections/TrajectorySection";
+import { WorkshopCover } from "@/components/sections/WorkshopCover";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalCta } from "@/components/sections/FinalCta";
 
@@ -18,6 +19,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Hero locale={locale} />
       <ServicesSection locale={locale} />
       <HowItWorks locale={locale} />
+      <WorkshopCover locale={locale} />
       <TrajectorySection locale={locale} />
       <FaqSection locale={locale} />
       <FinalCta locale={locale} />

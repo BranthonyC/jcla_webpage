@@ -40,7 +40,7 @@ export const en: Dictionary = {
 
   hero: {
     eyebrow: "Tailoring & alterations · Guatemala",
-    title: "Alterations nobody will notice.",
+    title: "Tailoring so precise, nobody notices.",
     subtitle:
       "Taking in and fitting, zipper replacement, size reduction and original denim hems. We pick up your garment at home or you send it to us, and we bring it back ready.",
     credentials: "30 years of craft, with work for artists like Post Malone and Fuerza Regida.",
@@ -113,15 +113,23 @@ export const en: Dictionary = {
     steps: [
       {
         title: "Get a quote with a photo",
-        body: "Send us the garment on WhatsApp and tell us what you need. We'll give you a price and a timeframe the same day.",
+        body: "Send us the garment on WhatsApp and tell us what you need.",
+        tag: "Price the same day",
       },
       {
         title: "We pick it up or you send it",
-        body: "Home pickup within our service area, or send it from anywhere in Guatemala. If the alteration calls for it, we take measurements at your place.",
+        body: "A courier picks up your garment within our service area, or send it from anywhere in Guatemala. If the alteration calls for it, we take measurements at your place.",
+        tag: "Your choice",
+      },
+      {
+        title: "We work on it in the workshop",
+        body: "Your garment stays in the same hands from start to finish, nothing subcontracted.",
+        tag: "2 to 4 days",
       },
       {
         title: "We bring it back ready",
-        body: "Return delivery is included. If anything doesn't sit the way you expected, we adjust it.",
+        body: "We deliver it back to your door. If anything doesn't sit the way you expected, we adjust it.",
+        tag: "Return delivery included",
       },
     ],
   },
@@ -159,6 +167,13 @@ export const en: Dictionary = {
     cta: "Let's talk on WhatsApp",
   },
 
+
+  cover: {
+    eyebrow: "Tailoring service",
+    subtitle: "Alterations and made-to-measure garments · Guatemala",
+    experience: "30+ years of experience",
+    imageAlt: "The JC Atelier tailor in his workshop, next to the sewing machine and the wall of thread",
+  },
 
   trajectory: {
     eyebrow: "Track record",

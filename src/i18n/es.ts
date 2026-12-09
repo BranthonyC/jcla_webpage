@@ -42,7 +42,7 @@ export const es = {
 
   hero: {
     eyebrow: "Sastrería y arreglos de ropa · Guatemala",
-    title: "Arreglos de ropa que no se notan.",
+    title: "Sastrería tan precisa que no se nota.",
     subtitle:
       "Ajustes y entalles, cambio de zipper, reducción de talla y ruedo original de jeans. Recogemos tu prenda a domicilio o nos la envías, y te la devolvemos lista.",
     credentials: "30 años de oficio, con trabajos para artistas como Post Malone y Fuerza Regida.",
@@ -115,15 +115,23 @@ export const es = {
     steps: [
       {
         title: "Cotiza con una foto",
-        body: "Mándanos la prenda por WhatsApp y cuéntanos qué necesitas. Te damos precio y tiempo el mismo día.",
+        body: "Mándanos la prenda por WhatsApp y cuéntanos qué necesitas.",
+        tag: "Precio el mismo día",
       },
       {
         title: "La recogemos o nos la envías",
-        body: "Recolección a domicilio en nuestra área de cobertura, o envíala tú desde cualquier lugar de Guatemala. Si el arreglo lo pide, tomamos medidas en tu casa.",
+        body: "Un motorista pasa por tu prenda en nuestra área de cobertura, o envíala tú desde cualquier lugar de Guatemala. Si el arreglo lo pide, tomamos medidas en tu casa.",
+        tag: "Tú eliges",
+      },
+      {
+        title: "La trabajamos en el taller",
+        body: "Tu prenda pasa por las mismas manos de principio a fin, sin tercerizar nada.",
+        tag: "2 a 4 días",
       },
       {
         title: "Te la devolvemos lista",
-        body: "El envío de regreso va incluido. Si algo no cae como esperabas, lo ajustamos.",
+        body: "La llevamos de vuelta a tu puerta. Si algo no cae como esperabas, lo ajustamos.",
+        tag: "Envío de regreso incluido",
       },
     ],
   },
@@ -161,6 +169,13 @@ export const es = {
     cta: "Conversemos por WhatsApp",
   },
 
+
+  cover: {
+    eyebrow: "Servicio de costura",
+    subtitle: "Alteraciones y confección a medida · Guatemala",
+    experience: "+30 años de experiencia",
+    imageAlt: "El sastre de JC Atelier en su taller, junto a la máquina de coser y la pared de hilos",
+  },
 
   trajectory: {
     eyebrow: "Trayectoria",
