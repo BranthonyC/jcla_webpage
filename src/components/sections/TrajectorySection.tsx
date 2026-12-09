@@ -33,11 +33,12 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
           <p className="shrink-0 font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">
             {t.creditsLabel}
           </p>
-          <p className="font-display text-xl leading-snug sm:text-2xl">
+          {/* Cada nombre entero en su renglón; la fila salta entre nombres, nunca dentro de uno. */}
+          <p className="flex flex-wrap gap-x-3 gap-y-1 font-display text-lg leading-snug sm:text-2xl">
             {t.credits.map((name, index) => (
-              <span key={name}>
-                {index > 0 && <span className="px-2 text-brand-400" aria-hidden="true">·</span>}
-                <span className="whitespace-nowrap">{name}</span>
+              <span key={name} className="whitespace-nowrap">
+                {index > 0 && <span className="pr-3 text-brand-400" aria-hidden="true">·</span>}
+                {name}
               </span>
             ))}
           </p>
