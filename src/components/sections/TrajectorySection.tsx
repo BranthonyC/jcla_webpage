@@ -157,7 +157,7 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
       <div className="pb-24 pt-14 sm:pb-32 lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0">
         <div
           data-track-wrap
-          className="snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&.is-pinned]:snap-none [&.is-pinned]:overflow-visible"
+          className="snap-x snap-mandatory scroll-px-5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:scroll-px-8 lg:scroll-px-12 [&.is-pinned]:snap-none [&.is-pinned]:overflow-visible"
         >
           <ul data-track className="flex w-max gap-5 px-5 sm:gap-6 sm:px-8 lg:px-12">
             {cards.map((card) => (
