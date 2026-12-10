@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { image } from "@/data/gallery";
 import { getDictionary, type Locale } from "@/i18n";
 import { gsap, ScrollTrigger } from "@/components/motion/gsap";
@@ -34,6 +34,8 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const t = dict.trajectory;
   const ref = useRef<HTMLElement>(null);
+  /* La franja de créditos se mueve sola sin fin: necesita pausa (WCAG 2.2.2). */
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const section = ref.current;
@@ -67,7 +69,20 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
       size();
       ScrollTrigger.addEventListener("refreshInit", size);
 
-      gsap.to(track, {
+      /* Con teclado, el foco puede caer en una tarjeta que el carril aún no
+         muestra: se baja lo necesario para que el carril la traiga a la vista. */
+      const onFocus = (event: FocusEvent) => {
+        const card = (event.target as HTMLElement).closest("li");
+        const st = tween.scrollTrigger;
+        if (!card || !st) return;
+        const x = Math.min(Math.max(card.offsetLeft - 48, 0), distance());
+        const y = st.start + x;
+        if (window.jcLenis) window.jcLenis.scrollTo(y, { immediate: true });
+        else window.scrollTo(0, y);
+      };
+      wrap.addEventListener("focusin", onFocus);
+
+      const tween = gsap.to(track, {
         x: () => -distance(),
         ease: "none",
         scrollTrigger: {
@@ -81,6 +96,7 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
       });
 
       return () => {
+        wrap.removeEventListener("focusin", onFocus);
         ScrollTrigger.removeEventListener("refreshInit", size);
         pin.style.height = "";
         wrap.classList.remove("is-pinned");
@@ -120,16 +136,34 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
     <section ref={ref} id="trayectoria" className="overflow-x-clip bg-ink text-cream-50">
       {/* Créditos en movimiento */}
       <div className="group border-b border-cream-50/12 py-6">
-        <p className="container-page mono-label text-cream-50/55">{t.creditsLabel}</p>
+        <div className="container-page flex items-center justify-between gap-4">
+          <p className="mono-label text-cream-50/55">{t.creditsLabel}</p>
+          <button
+            type="button"
+            onClick={() => setPaused((value) => !value)}
+            aria-pressed={paused}
+            className="mono-label -my-2 inline-flex min-h-11 items-center px-2 text-cream-50/70 transition-colors hover:text-cream-50 motion-reduce:hidden"
+          >
+            [ {paused ? t.playCredits : t.pauseCredits} ]
+          </button>
+        </div>
         <div className="mt-4 flex overflow-hidden">
           {[0, 1].map((copy) => (
             <ul
               key={copy}
               aria-hidden={copy === 1}
-              className="flex shrink-0 animate-[marquee_38s_linear_infinite] items-center gap-8 pr-8 group-hover:[animation-play-state:paused] motion-reduce:animate-none"
+              className={
+                "flex shrink-0 animate-[marquee_38s_linear_infinite] items-center gap-8 pr-8 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:animate-none " +
+                (paused ? "[animation-play-state:paused]" : "")
+              }
             >
               {[...t.credits, ...t.credits].map((name, i) => (
-                <li key={`${name}-${i}`} className="flex items-center gap-8 whitespace-nowrap font-serif text-4xl italic sm:text-5xl">
+                <li
+                  key={`${name}-${i}`}
+                  /* La segunda vuelta es solo para el bucle visual: no se lee dos veces. */
+                  aria-hidden={i >= t.credits.length || undefined}
+                  className="flex items-center gap-8 whitespace-nowrap font-serif text-4xl italic sm:text-5xl"
+                >
                   {name}
                   <span aria-hidden="true" className="mono-label not-italic text-wine-light">✳</span>
                 </li>

@@ -53,28 +53,10 @@ const SOURCES = [
     author: "Alexander Andrews",
   },
   {
-    slug: "stock-patron",
-    cdn: "photo-1786276479250-e5840e89742e",
-    page: "https://unsplash.com/photos/oTvBFTB0wow",
-    author: "Erwin Bosman",
-  },
-  {
     slug: "stock-carretes",
     cdn: "photo-1758221213140-f45ab78d0478",
     page: "https://unsplash.com/photos/aQ8IxPtMZKg",
     author: "Debby Hudson",
-  },
-  {
-    slug: "stock-maquina-manos",
-    cdn: "photo-1773511237767-0e324389922a",
-    page: "https://unsplash.com/photos/9m6eykr9_vU",
-    author: "Phil Hearing",
-  },
-  {
-    slug: "stock-costura-mezclilla",
-    cdn: "photo-1770795264039-5e5525ed0de9",
-    page: "https://unsplash.com/photos/WXuDzSIxiUo",
-    author: "Saifee Art",
   },
 ];
 

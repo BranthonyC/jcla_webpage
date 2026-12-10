@@ -229,6 +229,8 @@ export const en: Dictionary = {
     },
     readMore: "Read the story",
     scrollHint: "Keep scrolling",
+    pauseCredits: "Pause",
+    playCredits: "Play",
     blogLink: "Read the stories on our blog (in Spanish)",
   },
 

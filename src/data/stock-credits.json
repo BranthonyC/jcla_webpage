@@ -20,24 +20,9 @@
     "page": "https://unsplash.com/photos/jNKv4QohAk0",
     "license": "Unsplash License"
   },
-  "stock-patron": {
-    "author": "Erwin Bosman",
-    "page": "https://unsplash.com/photos/oTvBFTB0wow",
-    "license": "Unsplash License"
-  },
   "stock-carretes": {
     "author": "Debby Hudson",
     "page": "https://unsplash.com/photos/aQ8IxPtMZKg",
-    "license": "Unsplash License"
-  },
-  "stock-maquina-manos": {
-    "author": "Phil Hearing",
-    "page": "https://unsplash.com/photos/9m6eykr9_vU",
-    "license": "Unsplash License"
-  },
-  "stock-costura-mezclilla": {
-    "author": "Saifee Art",
-    "page": "https://unsplash.com/photos/WXuDzSIxiUo",
     "license": "Unsplash License"
   }
 }

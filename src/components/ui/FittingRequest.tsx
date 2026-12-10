@@ -39,6 +39,7 @@ export function FittingRequest({ locale, className }: { locale: Locale; classNam
 
   return (
     <div
+      data-light
       className={cn(
         "relative rounded-xl bg-cream-100 p-6 text-ink shadow-[0_30px_80px_-30px_rgb(0_0_0/0.5)] sm:p-8",
         className,

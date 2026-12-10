@@ -55,7 +55,14 @@ export function IntroCurtain({ tagline }: { tagline: string }) {
       tl.to(curtain, { opacity: 0, duration: 0.6 });
     }
 
+    /* «Deja que la gente cancele el movimiento» (HIG, Motion): cualquier
+       clic, tecla, rueda o toque acelera la cortina hasta terminar. */
+    const skip = () => tl.timeScale(6);
+    const events = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
+    events.forEach((type) => window.addEventListener(type, skip, { once: true, passive: true }));
+
     return () => {
+      events.forEach((type) => window.removeEventListener(type, skip));
       tl.kill();
       split?.revert();
     };

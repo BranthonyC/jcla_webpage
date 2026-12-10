@@ -238,10 +238,10 @@ export function IlloRoute({ labels, tag }: IlloProps) {
       <path d={route} data-nodraw stroke={WINE} strokeWidth={2} strokeDasharray="5 5" />
       <g className="illo-anim">
         <circle r="7" fill={PAPER} stroke={WINE} strokeWidth={1.4}>
-          <animateMotion dur="6s" repeatCount="indefinite" path={route} rotate="0" />
+          <animateMotion dur="4.5s" begin="indefinite" fill="freeze" path={route} rotate="0" />
         </circle>
         <circle r="3" fill={WINE} stroke="none">
-          <animateMotion dur="6s" repeatCount="indefinite" path={route} rotate="0" />
+          <animateMotion dur="4.5s" begin="indefinite" fill="freeze" path={route} rotate="0" />
         </circle>
       </g>
 

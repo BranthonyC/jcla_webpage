@@ -209,32 +209,11 @@
     "height": 1201,
     "widthSmall": 900
   },
-  "stock-patron": {
-    "src": "/images/stock/stock-patron.webp",
-    "srcSmall": "/images/stock/stock-patron-sm.webp",
-    "width": 1800,
-    "height": 2250,
-    "widthSmall": 900
-  },
   "stock-carretes": {
     "src": "/images/stock/stock-carretes.webp",
     "srcSmall": "/images/stock/stock-carretes-sm.webp",
     "width": 1800,
     "height": 1440,
-    "widthSmall": 900
-  },
-  "stock-maquina-manos": {
-    "src": "/images/stock/stock-maquina-manos.webp",
-    "srcSmall": "/images/stock/stock-maquina-manos-sm.webp",
-    "width": 1800,
-    "height": 1201,
-    "widthSmall": 900
-  },
-  "stock-costura-mezclilla": {
-    "src": "/images/stock/stock-costura-mezclilla.webp",
-    "srcSmall": "/images/stock/stock-costura-mezclilla-sm.webp",
-    "width": 1800,
-    "height": 1200,
     "widthSmall": 900
   }
 }

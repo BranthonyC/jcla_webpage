@@ -232,6 +232,8 @@ export const es = {
     },
     readMore: "Leer la historia",
     scrollHint: "Sigue bajando",
+    pauseCredits: "Pausar",
+    playCredits: "Reanudar",
     blogLink: "Lee las historias en el blog",
   },
 

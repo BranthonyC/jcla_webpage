@@ -27,7 +27,16 @@ export function HowItWorks({ locale }: { locale: Locale }) {
 
     /* Los movimientos continuos de las ilustraciones solo corren en pantalla. */
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.target.setAttribute("data-live", String(entry.isIntersecting)));
+      entries.forEach((entry) => {
+        entry.target.setAttribute("data-live", String(entry.isIntersecting));
+        /* El recorrido de la moto (SMIL) arranca una sola vez, al verse la tarjeta. */
+        if (entry.isIntersecting && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          entry.target.querySelectorAll<SVGAnimationElement>("animateMotion:not([data-done])").forEach((anim) => {
+            anim.setAttribute("data-done", "");
+            anim.beginElement();
+          });
+        }
+      });
     });
     stack.querySelectorAll("[data-stack-card]").forEach((card) => io.observe(card));
     if (!document.documentElement.classList.contains("motion-ok")) return () => io.disconnect();

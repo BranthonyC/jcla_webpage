@@ -144,9 +144,9 @@ La imagen de Open Graph (`public/og.jpg`) y el icono se regeneran con
 
 ### Fotos de stock provisionales
 
-El rediseño de diciembre 2026 usa ocho fotos de Unsplash (licencia libre) en
-lugares de ambiente: el hero, las fotos de «Qué hacemos», la vista previa de
-algunos servicios y las preguntas frecuentes. Nunca se presentan como trabajo
+El rediseño de diciembre 2026 usa cinco fotos de Unsplash (licencia libre) en
+lugares de ambiente: el hero, tres fotos del recorrido de servicios y la de las
+preguntas frecuentes. Nunca se presentan como trabajo
 del taller: la galería y la trayectoria siguen solo con fotos reales.
 
 Se bajan con `node scripts/stock-images.mjs`, que las deja en
