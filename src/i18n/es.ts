@@ -79,11 +79,6 @@ export const es = {
       "Desde un ruedo hasta una prenda completa. Si no ves lo que necesitas, pregúntanos por WhatsApp.",
     ctaCard: "Consultar por WhatsApp",
     ctaSection: "Cotiza con una foto",
-    rowCta: "Cotizar",
-    photoAlts: {
-      cinta: "Cinta métrica y tijeras sobre una tela de satén color arena",
-      ruedos: "Jeans doblados con el ruedo a la vista sobre una mesa",
-    },
     items: {
       alteraciones: {
         title: "Alteraciones",

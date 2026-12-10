@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-const CM = 8;
 const UNIT = 25; // unidades de viewBox por centímetro
 
 /**
@@ -9,7 +8,17 @@ const UNIT = 25; // unidades de viewBox por centímetro
  * números). Es decorativa: el color sale de `currentColor` y el ancho lo
  * da la clase; el alto se ajusta solo.
  */
-export function Ruler({ className = "" }: { className?: string }) {
+export function Ruler({
+  className = "",
+  cm: CM = 8,
+  draw = false,
+}: {
+  className?: string;
+  /** Centímetros que mide la cinta. */
+  cm?: number;
+  /** Se traza al entrar en pantalla (ver `data-draw` en Reveals). */
+  draw?: boolean;
+}) {
   /* Sin tailwind-merge, dos clases `text-*` o `w-*` compiten por orden de CSS:
      los valores por defecto solo van si no llegó uno propio. */
   const color = /(^|\s)text-/.test(className) ? "" : "text-ink/45";
@@ -18,6 +27,7 @@ export function Ruler({ className = "" }: { className?: string }) {
 
   return (
     <svg
+      {...(draw ? { "data-draw": "" } : {})}
       viewBox={`0 0 ${CM * UNIT + 2} 30`}
       className={cn("h-auto", width, color, className)}
       aria-hidden="true"

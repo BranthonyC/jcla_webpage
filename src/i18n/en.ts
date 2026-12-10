@@ -76,11 +76,6 @@ export const en: Dictionary = {
       "From a simple hem to a full garment. If you don't see what you need, just ask on WhatsApp.",
     ctaCard: "Ask on WhatsApp",
     ctaSection: "Get a quote with a photo",
-    rowCta: "Get a quote",
-    photoAlts: {
-      cinta: "Measuring tape and scissors on sand-colored satin",
-      ruedos: "Folded jeans with their hems showing, on a table",
-    },
     items: {
       alteraciones: {
         title: "Alterations",

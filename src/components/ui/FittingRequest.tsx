@@ -98,7 +98,8 @@ export function FittingRequest({ locale, className }: { locale: Locale; classNam
 
       <fieldset className="mt-5">
         <legend className={labelClass}>{dict.fitting.modeLabel}</legend>
-        <div className="grid grid-cols-2 gap-3">
+        {/* Una columna en celular: los dos textos no caben lado a lado sin partirse. */}
+        <div className="grid gap-3 sm:grid-cols-2">
           {(["studio", "home"] as const).map((option) => {
             const active = mode === option;
 
@@ -109,13 +110,13 @@ export function FittingRequest({ locale, className }: { locale: Locale; classNam
                 aria-pressed={active}
                 onClick={() => setMode(option)}
                 className={cn(
-                  "flex h-12 items-center justify-center gap-2 rounded-lg border text-[0.95rem] font-medium transition-colors",
+                  "flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-4 text-[0.95rem] font-medium transition-colors",
                   active
                     ? "border-ink bg-ink text-cream-50"
                     : "border-ink/20 bg-cream-50 text-ink-soft hover:border-ink/40 hover:text-ink",
                 )}
               >
-                <Icon name={option === "studio" ? "scissors" : "home"} size={18} />
+                <Icon name={option === "studio" ? "scissors" : "home"} size={18} className="shrink-0" />
                 {dict.fitting.modes[option]}
               </button>
             );

@@ -8,7 +8,8 @@ import { Icon } from "@/components/ui/Icon";
 import { Photo } from "@/components/ui/Photo";
 import { Section } from "@/components/ui/Section";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { ServiceRows, type ServiceRow } from "./ServiceRows";
+import { Ruler } from "@/components/ui/Ruler";
+import { ServicesShowcase, type ShowcaseItem } from "./ServicesShowcase";
 
 interface ServicesSectionProps {
   locale: Locale;
@@ -18,83 +19,71 @@ interface ServicesSectionProps {
   tone?: "cream" | "white" | "sand";
 }
 
-/* Foto de la vista previa por servicio. Las de stock son provisionales. */
-const PREVIEW: Record<string, string> = {
+/* Foto de cada servicio en el recorrido. Las de stock son provisionales. */
+const SERVICE_PHOTO: Record<string, string> = {
   alteraciones: "alteraciones",
   zippers: "stock-prensatelas",
-  tallas: "stock-maquina-manos",
+  tallas: "stock-cinta-saten",
   ruedos: "stock-ruedos-jeans",
   medida: "patronaje",
 };
 
 /**
- * Versión del home: índice editorial sobre papel de patronaje, con dos
- * fotos en celdas de la retícula que se desplazan a distinta velocidad.
+ * Versión del home: cabecera grande con una cinta métrica de lado a lado
+ * que se traza al entrar, y el recorrido de servicios con la ficha fija.
  */
 function ServicesIndex({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const t = dict.services;
-  const rows: ServiceRow[] = services.map((service) => {
+  const items: ShowcaseItem[] = services.map((service) => {
     const copy = t.items[service.id];
     return {
       id: service.id,
       title: copy.title,
-      short: copy.short,
+      description: copy.description,
+      bullets: copy.bullets,
       href: whatsappUrl(dict.whatsapp.serviceInquiry(copy.title.toLowerCase())),
-      image: image(PREVIEW[service.id]),
+      image: image(SERVICE_PHOTO[service.id]),
+      alt: copy.title,
     };
   });
 
   return (
-    <section id="servicios" className="relative overflow-hidden bg-cream-100">
+    /* overflow-x-clip y no hidden: hidden rompe el sticky de la ficha. */
+    <section id="servicios" className="relative overflow-x-clip bg-cream-100">
       <div aria-hidden="true" className="paper-grid absolute inset-0" />
 
-      <div className="container-page relative py-24 sm:py-32 lg:py-40">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-6">
-            <p data-reveal="up" className="mono-label text-ink-faint">
-              01 — {t.eyebrow}
-            </p>
-            <h2 data-reveal="lines" className="mt-5 text-[clamp(3.25rem,8vw,8rem)] leading-[0.95] text-ink">
-              {t.title}
-            </h2>
-            <p data-reveal="up" className="mt-8 max-w-md text-lg leading-relaxed text-ink-soft">
-              {t.subtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 lg:col-span-6">
-            <figure className="overflow-hidden rounded-lg ring-1 ring-line">
-              <div data-parallax="0.14" className="scale-[1.14]">
-                <Photo
-                  asset={image("stock-cinta-saten")}
-                  alt={t.photoAlts.cinta}
-                  sizes="(min-width: 1024px) 24vw, 45vw"
-                  className="aspect-[3/4] w-full object-cover"
-                />
-              </div>
-            </figure>
-            <figure className="mt-16 overflow-hidden rounded-lg ring-1 ring-line sm:mt-28">
-              <div data-parallax="-0.14" className="scale-[1.14]">
-                <Photo
-                  asset={image("stock-ruedos-jeans")}
-                  alt={t.photoAlts.ruedos}
-                  sizes="(min-width: 1024px) 24vw, 45vw"
-                  className="aspect-[4/5] w-full object-cover"
-                />
-              </div>
-              <figcaption className="mono-label border-t border-line bg-cream-50 px-3 py-2 text-ink-faint">
-                {dict.services.items.ruedos.title}
-              </figcaption>
-            </figure>
-          </div>
+      <div className="container-page relative pt-24 sm:pt-32 lg:pt-40">
+        <div className="flex items-baseline justify-between gap-6">
+          <p data-reveal="up" className="mono-label text-ink-faint">
+            01 — {t.eyebrow}
+          </p>
+          <p data-reveal="up" className="mono-label text-ink-faint">
+            [ {String(items.length).padStart(2, "0")} — {t.title} ]
+          </p>
         </div>
 
-        <div className="mt-20 rounded-xl bg-cream-50 px-5 ring-1 ring-line sm:px-8 lg:mt-28 lg:px-10">
-          <ServiceRows rows={rows} cta={t.rowCta} />
+        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
+          <h2 data-reveal="lines" className="text-[clamp(4rem,13vw,13rem)] leading-[0.95] text-ink lg:col-span-8">
+            {t.title}
+          </h2>
+          <p data-reveal="up" className="max-w-sm text-lg leading-relaxed text-ink-soft lg:col-span-4 lg:justify-self-end lg:pb-6">
+            {t.subtitle}
+          </p>
         </div>
 
-        <div data-reveal="up" className="mt-12 flex justify-start">
+        {/* La cinta mide la sección de lado a lado. */}
+        <div className="mt-10 text-ink/60">
+          <Ruler cm={12} draw className="w-full sm:hidden" />
+          <Ruler cm={36} draw className="hidden w-full sm:block" />
+        </div>
+      </div>
+
+      <div className="container-page relative py-16 sm:py-24 lg:py-28">
+        <ServicesShowcase items={items} cta={t.ctaCard} />
+
+        <div data-reveal="up" className="mt-16 flex flex-col items-start gap-5 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-lg text-ink-soft">{t.subtitle}</p>
           <ButtonLink href={whatsappUrl(dict.whatsapp.fittingIntro)} size="lg" icon="whatsapp" className="w-full sm:w-auto">
             {t.ctaSection}
           </ButtonLink>
