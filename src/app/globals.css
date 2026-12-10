@@ -1,5 +1,44 @@
 @import "tailwindcss";
 
+/*
+ * Fuentes con licencia web a cargo del cliente.
+ * Los archivos van en public/fonts/ con estos nombres exactos; si
+ * aún no están, el navegador cae a las fuentes de respaldo de cada pila
+ * (Instrument Serif, Inter, JetBrains Mono) y el sitio se ve igual que antes.
+ *
+ * Feature Deck — titulares (Commercial Type)
+ * Aeonik Pro — texto, botones y menú (CoType Foundry)
+ * ABC Social Mono — etiquetas y datos (Dinamo)
+ */
+@font-face {
+  font-family: "Feature Deck";
+  src: url("/fonts/FeatureDeck-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aeonik Pro";
+  src: url("/fonts/AeonikPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aeonik Pro";
+  src: url("/fonts/AeonikPro-Medium.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ABC Social Mono";
+  src: url("/fonts/ABCSocialMono-Regular.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 /**
  * Minimalismo editorial cálido con toques tech-retro (rediseño de diciembre 2026).
  *
@@ -43,10 +82,10 @@
   /* La retícula de fondo va más tenue que las líneas de estructura. */
   --color-grid: rgb(43 29 20 / 0.075);
 
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: "Feature Deck", var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: "Aeonik Pro", var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Aeonik Pro", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "ABC Social Mono", var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
@@ -76,12 +115,14 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Titulares: interlineado al 95 % y tracking de −2 %. */
   h1,
   h2 {
     font-family: var(--font-serif);
     font-weight: 400;
+    line-height: 0.95;
     text-wrap: balance;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   h3,
@@ -155,7 +196,7 @@
   .mono-label {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.4;
     letter-spacing: 0.08em;
     text-transform: uppercase;

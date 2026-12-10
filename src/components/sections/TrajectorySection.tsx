@@ -144,7 +144,7 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
           <p data-reveal="up" className="mono-label text-cream-50/55 lg:col-span-12">
             04 — {t.eyebrow}
           </p>
-          <h2 data-reveal="lines" className="text-[clamp(2.8rem,6.5vw,6.5rem)] leading-[0.92] lg:col-span-7">
+          <h2 data-reveal="lines" className="text-[clamp(2.8rem,6.5vw,6.5rem)] leading-[0.95] lg:col-span-7">
             {t.title}
           </h2>
           <p data-reveal="up" className="max-w-md self-end text-lg leading-relaxed text-cream-50/75 lg:col-span-5 lg:justify-self-end">

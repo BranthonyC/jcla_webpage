@@ -55,7 +55,7 @@ function ServicesIndex({ locale }: { locale: Locale }) {
             <p data-reveal="up" className="mono-label text-ink-faint">
               01 — {t.eyebrow}
             </p>
-            <h2 data-reveal="lines" className="mt-5 text-[clamp(3.25rem,8vw,8rem)] leading-[0.92] text-ink">
+            <h2 data-reveal="lines" className="mt-5 text-[clamp(3.25rem,8vw,8rem)] leading-[0.95] text-ink">
               {t.title}
             </h2>
             <p data-reveal="up" className="mt-8 max-w-md text-lg leading-relaxed text-ink-soft">

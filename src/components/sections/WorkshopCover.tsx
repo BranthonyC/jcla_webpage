@@ -85,7 +85,7 @@ export function WorkshopCover({ locale }: { locale: Locale }) {
         <div className="relative flex h-full flex-col justify-end px-[9%] pb-[23svh] lg:px-[15%] lg:pb-[21svh]">
           <div data-cover-text>
             <p className="mono-label text-cream-50/75">03 — {dict.cover.eyebrow}</p>
-            <h2 className="mt-4 text-[clamp(4rem,13vw,11.5rem)] leading-[0.85] tracking-tight">
+            <h2 className="mt-4 text-[clamp(4rem,13vw,11.5rem)] leading-[0.95] tracking-tight">
               {site.name}
             </h2>
             <div className="mt-8 flex flex-col gap-5 border-t border-cream-50/25 pt-6 sm:flex-row sm:items-end sm:justify-between">

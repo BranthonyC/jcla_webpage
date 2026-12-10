@@ -96,7 +96,7 @@ export function HowItWorks({ locale }: { locale: Locale }) {
                     </p>
 
                     <div>
-                      <h3 className="font-serif text-[clamp(2.4rem,4.6vw,4.25rem)] font-normal leading-[0.98] tracking-tight text-ink">
+                      <h3 className="font-serif text-[clamp(2.4rem,4.6vw,4.25rem)] font-normal leading-[0.95] tracking-tight text-ink">
                         {step.title}
                       </h3>
                       <p className="mt-5 max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">{step.body}</p>

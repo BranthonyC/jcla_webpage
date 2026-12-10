@@ -37,7 +37,7 @@ export function SectionTitle({
 
       <Heading
         className={cn(
-          "leading-[0.98] text-ink",
+          "leading-[0.95] text-ink",
           Heading === "h1"
             ? "text-5xl sm:text-6xl lg:text-7xl"
             : "text-[2.6rem] sm:text-5xl lg:text-6xl",
