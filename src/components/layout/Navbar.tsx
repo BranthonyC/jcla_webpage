@@ -13,7 +13,7 @@ import {
 import { whatsappUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
-import { Ruler } from "@/components/ui/Ruler";
+import { Roll } from "@/components/ui/Roll";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 
 const NAV_PAGES: Array<{
@@ -41,18 +41,12 @@ export function Navbar({ locale }: { locale: Locale }) {
     ...(locale === "es" ? [{ href: "/blog/", text: dict.nav.blog, active: onBlog }] : []),
   ];
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   /* Con el menú móvil abierto el fondo no debe poder desplazarse. */
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) window.jcLenis?.stop();
+    else window.jcLenis?.start();
     return () => {
       document.body.style.overflow = "";
     };
@@ -71,50 +65,50 @@ export function Navbar({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <header
-        className={cn(
-          "sticky top-0 z-50 h-[var(--header-height)] transition-shadow duration-300",
-          /* Sin desenfoque con el menú abierto: backdrop-filter convertiría al header
-             en bloque contenedor del panel fijo y lo dejaría sin altura. */
-          open ? "bg-cream-100" : "bg-cream-100/85 backdrop-blur-md",
-          scrolled ? "shadow-[0_1px_0_0_rgba(0,0,0,0.1)]" : "shadow-none",
-        )}
-      >
-        <div className="container-page flex h-full items-center justify-between gap-6">
+      {/* Header fijo con una píldora flotante: deja ver el
+          hero a pantalla completa por debajo. */}
+      <header className="fixed inset-x-0 top-0 z-50 h-[var(--header-height)] px-3 pt-3 sm:px-5">
+        <div
+          className={cn(
+            "mx-auto flex h-14 max-w-[64rem] items-center justify-between gap-4 rounded-xl pl-4 pr-2 sm:pl-5",
+            "ring-1 ring-line shadow-[0_8px_30px_-12px_rgb(43_29_20/0.25)]",
+            /* Sin desenfoque con el menú abierto: backdrop-filter convertiría al header
+               en bloque contenedor del panel fijo y lo dejaría sin altura. */
+            open ? "bg-cream-50" : "bg-cream-50/90 backdrop-blur-md",
+          )}
+        >
           <Link
             href={path("home", locale)}
-            className="group flex shrink-0 flex-col gap-1"
+            className="flex shrink-0 items-baseline gap-2.5"
             onClick={() => setOpen(false)}
           >
             {/* TODO: sustituir por el logo vectorial cuando esté disponible. */}
-            <span className="font-display text-xl font-bold leading-none tracking-tight text-brand-700 sm:text-[1.35rem]">
+            <span className="font-serif text-[1.65rem] leading-none tracking-tight text-ink">
               JC Atelier
             </span>
-            <Ruler className="h-2 w-[5.5rem] opacity-70 transition-opacity group-hover:opacity-100" />
+            <span className="mono-label hidden text-ink-faint xl:inline">
+              {dict.nav.tagline}
+            </span>
           </Link>
 
-          <nav
-            aria-label={dict.nav.menu}
-            className="hidden items-center gap-1 lg:flex"
-          >
+          <nav aria-label={dict.nav.menu} className="hidden items-center gap-0.5 lg:flex">
             {links.map(({ href, text, active }) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2 text-[0.95rem] transition-colors",
-                  active
-                    ? "font-medium text-brand-700"
-                    : "text-ink-soft hover:bg-brand-50 hover:text-brand-800",
+                  "flex items-center gap-1.5 rounded-lg px-3 py-2 text-[0.92rem] transition-colors",
+                  active ? "text-ink" : "text-ink-soft hover:text-ink",
                 )}
               >
-                {text}
+                {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-wine" />}
+                <Roll>{text}</Roll>
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-2">
             <LocaleSwitcher locale={locale} />
 
             <a
@@ -122,12 +116,12 @@ export function Navbar({ locale }: { locale: Locale }) {
               target="_blank"
               rel="noopener noreferrer"
               className={
-                "hidden h-11 items-center gap-2 rounded-full bg-wine px-5 font-display " +
-                "text-[0.9rem] font-medium text-white transition-colors hover:bg-wine-dark sm:inline-flex"
+                "wipe hidden h-10 items-center gap-2 rounded-lg bg-wine px-4 font-display " +
+                "text-[0.88rem] font-medium text-cream-50 [--wipe:var(--color-ink)] sm:inline-flex"
               }
             >
-              <Icon name="whatsapp" size={18} />
-              {dict.nav.cta}
+              <Icon name="whatsapp" size={17} />
+              <Roll>{dict.nav.cta}</Roll>
             </a>
 
             <button
@@ -135,7 +129,7 @@ export function Navbar({ locale }: { locale: Locale }) {
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-label={open ? dict.nav.close : dict.nav.openMenu}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-800 transition-colors hover:bg-brand-50 lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-ink/5 lg:hidden"
             >
               <Icon name={open ? "close" : "menu"} size={24} />
             </button>
@@ -147,17 +141,18 @@ export function Navbar({ locale }: { locale: Locale }) {
           `fixed` se resuelva contra el viewport. */}
       <div
         className={cn(
-          "fixed inset-x-0 top-[var(--header-height)] bottom-0 z-40 overflow-y-auto bg-cream-100 lg:hidden",
+          "fixed inset-x-0 top-0 bottom-0 z-40 overflow-y-auto bg-cream-100 pt-[var(--header-height)] lg:hidden",
           "transition-[opacity,transform] duration-300 motion-reduce:transition-none",
           open
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-3 opacity-0",
         )}
+        data-lenis-prevent
         {...(open ? {} : { inert: "" as unknown as boolean })}
       >
         <nav
           aria-label={dict.nav.menu}
-          className="container-page flex flex-col py-6"
+          className="container-page flex flex-col py-8"
         >
           {links.map(({ href, text, active }) => (
             <Link
@@ -166,12 +161,12 @@ export function Navbar({ locale }: { locale: Locale }) {
               onClick={() => setOpen(false)}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center justify-between border-b border-brand-700/10 py-5 font-display text-2xl",
-                active ? "font-semibold text-brand-700" : "text-ink",
+                "flex items-center justify-between border-b border-line py-5 font-serif text-4xl",
+                active ? "text-wine" : "text-ink",
               )}
             >
               {text}
-              <Icon name="arrowRight" size={20} className="text-brand-600" />
+              <Icon name="arrowRight" size={20} className="text-ink-faint" />
             </Link>
           ))}
 
@@ -180,7 +175,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-8 inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-wine font-display text-lg font-medium text-white"
+            className="mt-8 inline-flex h-14 items-center justify-center gap-2.5 rounded-lg bg-wine font-display text-lg font-medium text-cream-50"
           >
             <Icon name="whatsapp" size={22} />
             {dict.nav.cta}

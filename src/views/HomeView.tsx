@@ -1,7 +1,9 @@
 import type { Locale } from "@/i18n";
 import { faqSchema, localBusinessSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { getDictionary } from "@/i18n";
 import { Hero } from "@/components/sections/Hero";
+import { IntroCurtain } from "@/components/sections/IntroCurtain";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { TrajectorySection } from "@/components/sections/TrajectorySection";
@@ -16,6 +18,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <JsonLd data={localBusinessSchema(locale)} />
       <JsonLd data={faqSchema(locale)} />
 
+      <IntroCurtain tagline={getDictionary(locale).nav.tagline} />
       <Hero locale={locale} />
       <ServicesSection locale={locale} />
       <HowItWorks locale={locale} />

@@ -36,6 +36,7 @@ export const en: Dictionary = {
     close: "Close",
     openMenu: "Open navigation menu",
     skipToContent: "Skip to content",
+    tagline: "Tailoring · Guatemala",
   },
 
   hero: {
@@ -46,8 +47,16 @@ export const en: Dictionary = {
     credentials: "30 years of craft, with work for artists like Post Malone and Fuerza Regida.",
     ctaPrimary: "Get a quote",
     ctaSecondary: "See services",
-    imageAlt:
-      "Close-up of a denim garment with zipper and hardware being worked on in the workshop",
+    imageAlt: "Hands cutting dark fabric with scissors next to a measuring tape",
+    measures: [
+      { label: "Waist", value: 82, unit: "cm" },
+      { label: "Sleeve length", value: 61, unit: "cm" },
+      { label: "Hem", value: -3, unit: "cm" },
+    ],
+    tileLabel: "No. 01 · Fit",
+    tileTitle: "Made to your measure",
+    tileNote: "30+ years of craft",
+    scrollHint: "Scroll to see",
   },
 
   trust: {
@@ -67,6 +76,11 @@ export const en: Dictionary = {
       "From a simple hem to a full garment. If you don't see what you need, just ask on WhatsApp.",
     ctaCard: "Ask on WhatsApp",
     ctaSection: "Get a quote with a photo",
+    rowCta: "Get a quote",
+    photoAlts: {
+      cinta: "Measuring tape and scissors on sand-colored satin",
+      ruedos: "Folded jeans with their hems showing, on a table",
+    },
     items: {
       alteraciones: {
         title: "Alterations",
@@ -110,6 +124,15 @@ export const en: Dictionary = {
     eyebrow: "How it works",
     title: "Your garment comes and goes without you leaving home",
     subtitle: "It all starts with a photo on WhatsApp.",
+    stepLabel: "Step",
+    of: "of",
+    illo: {
+      chat: "How much to take up the hem?",
+      photo: "photo.jpg",
+      route: "Your home → Workshop",
+      stitch: "3 mm topstitch",
+      ready: "Ready",
+    },
     steps: [
       {
         title: "Get a quote with a photo",
@@ -203,12 +226,14 @@ export const en: Dictionary = {
       highSociety: { title: "Piece for High Society", alt: "Detail of a green garment with mint lining and a zipper" },
     },
     readMore: "Read the story",
+    scrollHint: "Keep scrolling",
     blogLink: "Read the stories on our blog (in Spanish)",
   },
 
   faq: {
     eyebrow: "Questions",
     title: "Before you write to us",
+    imageAlt: "Two spools of white thread on a wooden table",
     items: [
       {
         q: "How much does an alteration cost?",

@@ -16,12 +16,12 @@ export function WhatsAppFab({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-cream-300 bg-white/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream-50/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-[3.25rem] items-center justify-center gap-2.5 rounded-full bg-wine font-display text-base font-semibold text-white transition-colors hover:bg-wine-dark"
+          className="flex h-[3.25rem] items-center justify-center gap-2.5 rounded-lg bg-wine font-display text-base font-semibold text-cream-50 transition-colors hover:bg-wine-dark"
         >
           <Icon name="whatsapp" size={20} />
           {dict.nav.cta}

@@ -38,6 +38,7 @@ export const es = {
     close: "Cerrar",
     openMenu: "Abrir menú de navegación",
     skipToContent: "Saltar al contenido",
+    tagline: "Sastrería · Guatemala",
   },
 
   hero: {
@@ -48,8 +49,17 @@ export const es = {
     credentials: "30 años de oficio, con trabajos para artistas como Post Malone y Fuerza Regida.",
     ctaPrimary: "Cotiza tu arreglo",
     ctaSecondary: "Ver servicios",
-    imageAlt:
-      "Detalle de una prenda de mezclilla con zipper y herrajes mientras se trabaja en el taller",
+    imageAlt: "Manos cortando tela oscura con tijeras, junto a una cinta métrica",
+    /** Lecturas de sastre sobre la foto: el toque tech-retro del hero. */
+    measures: [
+      { label: "Cintura", value: 82, unit: "cm" },
+      { label: "Largo de manga", value: 61, unit: "cm" },
+      { label: "Ruedo", value: -3, unit: "cm" },
+    ],
+    tileLabel: "N.º 01 · Ajuste",
+    tileTitle: "Hecho a tu medida",
+    tileNote: "+30 años de oficio",
+    scrollHint: "Baja para ver",
   },
 
   trust: {
@@ -69,6 +79,11 @@ export const es = {
       "Desde un ruedo hasta una prenda completa. Si no ves lo que necesitas, pregúntanos por WhatsApp.",
     ctaCard: "Consultar por WhatsApp",
     ctaSection: "Cotiza con una foto",
+    rowCta: "Cotizar",
+    photoAlts: {
+      cinta: "Cinta métrica y tijeras sobre una tela de satén color arena",
+      ruedos: "Jeans doblados con el ruedo a la vista sobre una mesa",
+    },
     items: {
       alteraciones: {
         title: "Alteraciones",
@@ -112,6 +127,15 @@ export const es = {
     eyebrow: "Cómo funciona",
     title: "Tu prenda va y vuelve sin que salgas de casa",
     subtitle: "Todo empieza con una foto por WhatsApp.",
+    stepLabel: "Paso",
+    of: "de",
+    illo: {
+      chat: "¿Cuánto por subir el ruedo?",
+      photo: "foto.jpg",
+      route: "Tu casa → Taller",
+      stitch: "Pespunte 3 mm",
+      ready: "Lista",
+    },
     steps: [
       {
         title: "Cotiza con una foto",
@@ -205,12 +229,14 @@ export const es = {
       highSociety: { title: "Pieza para High Society", alt: "Detalle de una prenda verde con forro menta y zipper" },
     },
     readMore: "Leer la historia",
+    scrollHint: "Sigue bajando",
     blogLink: "Lee las historias en el blog",
   },
 
   faq: {
     eyebrow: "Preguntas",
     title: "Antes de escribirnos",
+    imageAlt: "Dos carretes de hilo blanco sobre una mesa de madera",
     items: [
       {
         q: "¿Cuánto cuesta un arreglo?",

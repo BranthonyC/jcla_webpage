@@ -32,17 +32,15 @@ export function SectionTitle({
       )}
     >
       {eyebrow && (
-        <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">
-          {eyebrow}
-        </span>
+        <span className="mono-label text-ink-faint">{eyebrow}</span>
       )}
 
       <Heading
         className={cn(
-          "font-semibold text-ink",
+          "leading-[0.98] text-ink",
           Heading === "h1"
-            ? "text-4xl sm:text-5xl lg:text-6xl"
-            : "text-3xl sm:text-4xl lg:text-[2.75rem]",
+            ? "text-5xl sm:text-6xl lg:text-7xl"
+            : "text-[2.6rem] sm:text-5xl lg:text-6xl",
         )}
       >
         {title}

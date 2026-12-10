@@ -142,6 +142,34 @@ palabras) y su `alt` (la descripción larga para lectores de pantalla).
 La imagen de Open Graph (`public/og.jpg`) y el icono se regeneran con
 `node scripts/make-og.mjs` y `node scripts/make-icons.mjs`.
 
+### Fotos de stock provisionales
+
+El rediseño de diciembre 2026 usa ocho fotos de Unsplash (licencia libre) en
+lugares de ambiente: el hero, las fotos de «Qué hacemos», la vista previa de
+algunos servicios y las preguntas frecuentes. Nunca se presentan como trabajo
+del taller: la galería y la trayectoria siguen solo con fotos reales.
+
+Se bajan con `node scripts/stock-images.mjs`, que las deja en
+`public/images/stock/`, las registra en el manifiesto con el prefijo `stock-`
+y guarda autor y enlace en `src/data/stock-credits.json`. Cuando lleguen las
+fotos reales del taller, se procesan con `pnpm images` y se cambia el slug
+`stock-*` en el componente que la usa.
+
+## Movimiento
+
+Estilo editorial cálido con toques tech-retro. GSAP + ScrollTrigger + SplitText + DrawSVG y
+Lenis para el scroll suave (`src/components/motion/`).
+
+- Las entradas se declaran con atributos: `data-reveal="lines" | "up"`,
+  `data-parallax`, `data-draw`. Se disparan una vez y terminan siempre.
+- Un script en `<head>` pone `html.motion-ok` (hay JS y no se pidió
+  movimiento reducido) e `html.intro` (cortina del home, una vez por sesión).
+  Sin JS o con movimiento reducido, todo se ve estático y completo.
+- Lo que se queda fijo al bajar (pasos, portada, trayectoria) es
+  `position: sticky`, no el `pin` de GSAP: el pin se mide como salto de
+  diseño (CLS ≈ 1). Por lo mismo, ningún ancestro de esas secciones puede
+  llevar `overflow: hidden` (usa `overflow-x-clip`).
+
 ## Despliegue
 
 `.github/workflows/deploy.yml` construye y publica en cada push a `main`. Hace

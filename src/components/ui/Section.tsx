@@ -11,7 +11,7 @@ interface SectionProps {
 
 const TONES = {
   cream: "bg-cream-100 text-ink",
-  white: "bg-white text-ink",
+  white: "bg-cream-50 text-ink",
   sand: "bg-cream-200 text-ink",
   brand: "bg-brand-700 text-cream-50",
 } as const;
