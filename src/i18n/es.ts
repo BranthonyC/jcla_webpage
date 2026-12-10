@@ -38,6 +38,7 @@ export const es = {
     close: "Cerrar",
     openMenu: "Abrir menú de navegación",
     skipToContent: "Saltar al contenido",
+    tagline: "Sastrería · Guatemala",
   },
 
   hero: {
@@ -48,8 +49,17 @@ export const es = {
     credentials: "30 años de oficio, con trabajos para artistas como Post Malone y Fuerza Regida.",
     ctaPrimary: "Cotiza tu arreglo",
     ctaSecondary: "Ver servicios",
-    imageAlt:
-      "Detalle de una prenda de mezclilla con zipper y herrajes mientras se trabaja en el taller",
+    imageAlt: "Manos cortando tela oscura con tijeras, junto a una cinta métrica",
+    /** Lecturas de sastre sobre la foto: el toque tech-retro del hero. */
+    measures: [
+      { label: "Cintura", value: 82, unit: "cm" },
+      { label: "Largo de manga", value: 61, unit: "cm" },
+      { label: "Ruedo", value: -3, unit: "cm" },
+    ],
+    tileLabel: "N.º 01 · Ajuste",
+    tileTitle: "Hecho a tu medida",
+    tileNote: "+30 años de oficio",
+    scrollHint: "Baja para ver",
   },
 
   trust: {
@@ -112,6 +122,22 @@ export const es = {
     eyebrow: "Cómo funciona",
     title: "Tu prenda va y vuelve sin que salgas de casa",
     subtitle: "Todo empieza con una foto por WhatsApp.",
+    stepLabel: "Paso",
+    of: "de",
+    illo: {
+      chat: "¿Cuánto por subir el ruedo?",
+      photo: "foto.jpg",
+      route: "Tu casa → Taller",
+      stitch: "Pespunte 3 mm",
+      ready: "Lista",
+      reply: "¡Claro! Te cotizamos hoy.",
+      callouts: {
+        quote: ["Foto de la prenda", "Lo que necesitas", "Respuesta el mismo día"],
+        route: ["Tu casa", "Taller", "Recolección"],
+        stitch: ["Aguja", "Prensatelas", "Pespunte"],
+        ready: ["Ajustada a tu medida", "Etiqueta de entrega"],
+      },
+    },
     steps: [
       {
         title: "Cotiza con una foto",
@@ -143,11 +169,9 @@ export const es = {
       "Prendas desarrolladas y confeccionadas a lo largo de tres décadas de oficio, entre Los Ángeles y Guatemala.",
     cta: "Quiero algo así",
     viewAll: "Ver todo el trabajo",
-    region: "Galería de trabajos",
     prev: "Ver trabajos anteriores",
     next: "Ver más trabajos",
     close: "Cerrar",
-    scrollHint: "Desliza para ver más",
     zoom: (title: string) => `Ampliar: ${title}`,
     counter: (index: number, total: number) => `${index} de ${total}`,
   },
@@ -205,12 +229,16 @@ export const es = {
       highSociety: { title: "Pieza para High Society", alt: "Detalle de una prenda verde con forro menta y zipper" },
     },
     readMore: "Leer la historia",
+    scrollHint: "Sigue bajando",
+    pauseCredits: "Pausar",
+    playCredits: "Reanudar",
     blogLink: "Lee las historias en el blog",
   },
 
   faq: {
     eyebrow: "Preguntas",
     title: "Antes de escribirnos",
+    imageAlt: "Dos carretes de hilo blanco sobre una mesa de madera",
     items: [
       {
         q: "¿Cuánto cuesta un arreglo?",

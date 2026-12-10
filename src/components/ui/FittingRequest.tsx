@@ -31,16 +31,17 @@ export function FittingRequest({ locale, className }: { locale: Locale; classNam
   );
 
   const fieldClass =
-    "h-12 w-full appearance-none rounded-xl border border-brand-700/20 bg-white px-4 " +
-    "pr-11 text-[0.95rem] text-ink transition-colors hover:border-brand-700/35 " +
-    "focus:border-brand-600";
+    "h-12 w-full appearance-none rounded-lg border border-ink/20 bg-cream-50 px-4 " +
+    "pr-11 text-[0.95rem] text-ink transition-colors hover:border-ink/40 " +
+    "focus:border-wine";
 
-  const labelClass = "mb-2 block font-display text-sm font-medium text-ink";
+  const labelClass = "mono-label mb-2 block text-ink-soft";
 
   return (
     <div
+      data-light
       className={cn(
-        "rounded-3xl border border-brand-700/12 bg-cream-50 p-6 shadow-sm sm:p-8",
+        "relative rounded-xl bg-cream-100 p-6 text-ink shadow-[0_30px_80px_-30px_rgb(0_0_0/0.5)] sm:p-8",
         className,
       )}
     >
@@ -98,7 +99,8 @@ export function FittingRequest({ locale, className }: { locale: Locale; classNam
 
       <fieldset className="mt-5">
         <legend className={labelClass}>{dict.fitting.modeLabel}</legend>
-        <div className="grid grid-cols-2 gap-3">
+        {/* Una columna en celular: los dos textos no caben lado a lado sin partirse. */}
+        <div className="grid gap-3 sm:grid-cols-2">
           {(["studio", "home"] as const).map((option) => {
             const active = mode === option;
 
@@ -109,13 +111,13 @@ export function FittingRequest({ locale, className }: { locale: Locale; classNam
                 aria-pressed={active}
                 onClick={() => setMode(option)}
                 className={cn(
-                  "flex h-12 items-center justify-center gap-2 rounded-xl border text-[0.95rem] font-medium transition-colors",
+                  "flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-4 text-[0.95rem] font-medium transition-colors",
                   active
-                    ? "border-brand-700 bg-brand-700 text-cream-50"
-                    : "border-brand-700/20 bg-white text-ink-soft hover:border-brand-700/40 hover:text-ink",
+                    ? "border-ink bg-ink text-cream-50"
+                    : "border-ink/20 bg-cream-50 text-ink-soft hover:border-ink/40 hover:text-ink",
                 )}
               >
-                <Icon name={option === "studio" ? "scissors" : "home"} size={18} />
+                <Icon name={option === "studio" ? "scissors" : "home"} size={18} className="shrink-0" />
                 {dict.fitting.modes[option]}
               </button>
             );
@@ -128,10 +130,8 @@ export function FittingRequest({ locale, className }: { locale: Locale; classNam
         target="_blank"
         rel="noopener noreferrer"
         className={
-          "mt-6 flex h-14 w-full items-center justify-center gap-2.5 rounded-full " +
-          "bg-brand-700 font-display text-base font-medium text-cream-50 shadow-sm " +
-          "transition-all duration-200 hover:bg-brand-800 hover:shadow-md " +
-          "motion-safe:hover:-translate-y-0.5 sm:text-lg"
+          "wipe mt-6 flex h-14 w-full items-center justify-center gap-2.5 rounded-lg " +
+          "bg-wine font-display text-base font-medium text-cream-50 [--wipe:var(--color-ink)] sm:text-lg"
         }
       >
         <Icon name="whatsapp" size={22} />

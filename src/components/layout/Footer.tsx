@@ -3,6 +3,7 @@ import { site } from "@/data/site";
 import { getDictionary, path, type Locale, type PageKey } from "@/i18n";
 import { instagramUrl, whatsappUrl } from "@/lib/whatsapp";
 import { Icon } from "@/components/ui/Icon";
+import { Roll } from "@/components/ui/Roll";
 import { Ruler } from "@/components/ui/Ruler";
 
 const NAV: PageKey[] = ["home", "services", "gallery", "about"];
@@ -11,12 +12,12 @@ export function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   return (
-    <footer className="border-t border-white/10 bg-brand-800 pb-[5.5rem] text-cream-100 md:pb-0">
+    <footer className="overflow-hidden bg-brand-800 pb-[5.5rem] text-cream-100 md:pb-0">
       <div className="container-page py-16 sm:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <span className="font-display text-2xl font-bold tracking-tight">{site.name}</span>
-            <Ruler className="mt-2 h-2.5 w-32 text-cream-100/40" />
+            <span className="font-serif text-4xl tracking-tight">{site.name}</span>
+            <Ruler className="mt-3 w-48 text-cream-100/55" />
             <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-cream-100/70">
               {dict.footer.about}
             </p>
@@ -26,7 +27,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 href={whatsappUrl(dict.whatsapp.generic)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-cream-100 px-5 font-display text-sm font-medium text-brand-800 transition-colors hover:bg-white"
+                className="wipe inline-flex h-11 items-center gap-2 rounded-lg bg-cream-100 px-5 font-display text-sm font-medium text-brand-800 transition-colors duration-300 hover:text-cream-50 [--wipe:var(--color-wine)]"
               >
                 <Icon name="whatsapp" size={18} />
                 {site.whatsapp.display}
@@ -35,7 +36,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 href={instagramUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-cream-100/25 px-5 font-display text-sm transition-colors hover:border-cream-100/60 hover:bg-white/5"
+                className="wipe inline-flex h-11 items-center gap-2 rounded-lg border border-cream-100/25 px-5 font-display text-sm transition-colors duration-300 hover:text-brand-800 [--wipe:var(--color-cream-100)]"
               >
                 <Icon name="instagram" size={18} />@{site.instagram}
               </a>
@@ -43,7 +44,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
 
           <nav aria-label={dict.footer.navTitle} className="md:col-span-3">
-            <h2 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-cream-100/50">
+            <h2 className="mono-label text-cream-100/50">
               {dict.footer.navTitle}
             </h2>
             <ul className="mt-5 space-y-3">
@@ -51,23 +52,23 @@ export function Footer({ locale }: { locale: Locale }) {
                 <li key={key}>
                   <Link
                     href={path(key, locale)}
-                    className="text-[0.95rem] text-cream-100/80 transition-colors hover:text-white"
+                    className="mono-label inline-flex py-1 text-cream-100/80 transition-colors hover:text-white"
                   >
-                    {dict.nav[key]}
+                    [&nbsp;<Roll>{dict.nav[key]}</Roll>&nbsp;]
                   </Link>
                 </li>
               ))}
               {/* El blog solo existe en español. */}
               <li>
-                <Link href="/blog/" className="text-[0.95rem] text-cream-100/80 transition-colors hover:text-white">
-                  {dict.nav.blog}
+                <Link href="/blog/" className="mono-label inline-flex py-1 text-cream-100/80 transition-colors hover:text-white">
+                  [&nbsp;<Roll>{dict.nav.blog}</Roll>&nbsp;]
                 </Link>
               </li>
             </ul>
           </nav>
 
           <div className="md:col-span-4">
-            <h2 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-cream-100/50">
+            <h2 className="mono-label text-cream-100/50">
               {dict.contact.hours}
             </h2>
             <dl className="mt-5 space-y-1.5 text-[0.9rem]">
@@ -81,7 +82,7 @@ export function Footer({ locale }: { locale: Locale }) {
               ))}
             </dl>
 
-            <h2 className="mt-8 font-display text-xs font-semibold uppercase tracking-[0.16em] text-cream-100/50">
+            <h2 className="mono-label mt-8 text-cream-100/50">
               {dict.contact.area}
             </h2>
             <p className="mt-3 flex items-start gap-2 text-[0.9rem] leading-relaxed text-cream-100/75">
@@ -122,6 +123,14 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
+
+      {/* El nombre a todo el ancho, como firma del cierre. */}
+      <p
+        aria-hidden="true"
+        className="select-none whitespace-nowrap px-3 text-center font-serif text-[20.5vw] leading-[0.78] tracking-tight text-cream-100/10"
+      >
+        {site.name}
+      </p>
     </footer>
   );
 }

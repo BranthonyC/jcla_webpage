@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * Usa `<img>` y no `next/image` a propósito: con `output: "export"` el
  * optimizador de Next queda desactivado (`unoptimized: true`) y `next/image`
  * emite un `<img>` de un solo tamaño, sin `srcSet`. Aquí sí se declaran los
- * dos anchos que produjo `npm run images`, así que el navegador descarga el
+ * dos anchos que produjo `pnpm images`, así que el navegador descarga el
  * que corresponde al viewport.
  *
  * `width`/`height` van siempre para que el navegador reserve el espacio y

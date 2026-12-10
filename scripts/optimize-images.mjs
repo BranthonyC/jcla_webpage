@@ -9,7 +9,7 @@
  * `public/images/` y escribe un manifiesto con las dimensiones reales para
  * que los componentes reserven el espacio y no haya layout shift.
  *
- *     npm run images
+ *     pnpm images
  *
  * Los originales (369 MB de fotos directas de cámara) ya no están en el
  * árbol de trabajo: se sacaron del repo una vez generados los derivados,

@@ -36,6 +36,7 @@ export const en: Dictionary = {
     close: "Close",
     openMenu: "Open navigation menu",
     skipToContent: "Skip to content",
+    tagline: "Tailoring · Guatemala",
   },
 
   hero: {
@@ -46,8 +47,16 @@ export const en: Dictionary = {
     credentials: "30 years of craft, with work for artists like Post Malone and Fuerza Regida.",
     ctaPrimary: "Get a quote",
     ctaSecondary: "See services",
-    imageAlt:
-      "Close-up of a denim garment with zipper and hardware being worked on in the workshop",
+    imageAlt: "Hands cutting dark fabric with scissors next to a measuring tape",
+    measures: [
+      { label: "Waist", value: 82, unit: "cm" },
+      { label: "Sleeve length", value: 61, unit: "cm" },
+      { label: "Hem", value: -3, unit: "cm" },
+    ],
+    tileLabel: "No. 01 · Fit",
+    tileTitle: "Made to your measure",
+    tileNote: "30+ years of craft",
+    scrollHint: "Scroll to see",
   },
 
   trust: {
@@ -110,6 +119,22 @@ export const en: Dictionary = {
     eyebrow: "How it works",
     title: "Your garment comes and goes without you leaving home",
     subtitle: "It all starts with a photo on WhatsApp.",
+    stepLabel: "Step",
+    of: "of",
+    illo: {
+      chat: "How much to take up the hem?",
+      photo: "photo.jpg",
+      route: "Your home → Workshop",
+      stitch: "3 mm topstitch",
+      ready: "Ready",
+      reply: "Sure! Quote coming today.",
+      callouts: {
+        quote: ["Photo of the garment", "What you need", "Same-day reply"],
+        route: ["Your home", "Workshop", "Pickup"],
+        stitch: ["Needle", "Presser foot", "Topstitch"],
+        ready: ["Fitted to you", "Delivery tag"],
+      },
+    },
     steps: [
       {
         title: "Get a quote with a photo",
@@ -141,11 +166,9 @@ export const en: Dictionary = {
       "Garments developed and made across three decades of craft, between Los Angeles and Guatemala.",
     cta: "I want something like this",
     viewAll: "See all our work",
-    region: "Portfolio gallery",
     prev: "See previous pieces",
     next: "See more pieces",
     close: "Close",
-    scrollHint: "Swipe to see more",
     zoom: (title: string) => `Enlarge: ${title}`,
     counter: (index: number, total: number) => `${index} of ${total}`,
   },
@@ -203,12 +226,16 @@ export const en: Dictionary = {
       highSociety: { title: "Piece for High Society", alt: "Detail of a green garment with mint lining and a zipper" },
     },
     readMore: "Read the story",
+    scrollHint: "Keep scrolling",
+    pauseCredits: "Pause",
+    playCredits: "Play",
     blogLink: "Read the stories on our blog (in Spanish)",
   },
 
   faq: {
     eyebrow: "Questions",
     title: "Before you write to us",
+    imageAlt: "Two spools of white thread on a wooden table",
     items: [
       {
         q: "How much does an alteration cost?",

@@ -2,17 +2,24 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Icon, type IconName } from "./Icon";
+import { Roll } from "./Roll";
 
-type Variant = "primary" | "outline" | "ghost" | "whatsapp";
+type Variant = "primary" | "outline" | "ghost" | "light" | "whatsapp";
 type Size = "md" | "lg";
 
+/*
+ * Todos los botones (menos WhatsApp) llevan el barrido diagonal en hover:
+ * `--wipe` es el color que entra. El vino sigue reservado para la acción
+ * principal, «Cotiza tu arreglo».
+ */
 const VARIANTS: Record<Variant, string> = {
-  /* El único color de la página: el vino queda reservado para «Cotiza tu arreglo». */
-  primary:
-    "bg-wine text-white hover:bg-wine-dark active:bg-wine-dark shadow-sm hover:shadow-md",
+  primary: "wipe bg-wine text-cream-50 [--wipe:var(--color-ink)]",
   outline:
-    "border border-brand-700/25 text-brand-800 bg-transparent hover:bg-brand-50 hover:border-brand-700/45",
-  ghost: "text-brand-800 hover:bg-brand-50",
+    "wipe border border-ink/25 text-ink hover:text-cream-50 hover:border-ink [--wipe:var(--color-ink)]",
+  ghost: "text-ink hover:bg-ink/5",
+  /* Sobre fotos o fondos oscuros. */
+  light:
+    "wipe border border-cream-50/35 text-cream-50 hover:text-ink [--wipe:var(--color-cream-50)]",
   /* Verde de marca de WhatsApp: se usa solo donde el canal debe reconocerse
      de inmediato, como el botón flotante. */
   whatsapp: "bg-[#25D366] text-[#0b3d20] hover:bg-[#1eb855] shadow-md hover:shadow-lg",
@@ -22,13 +29,13 @@ const VARIANTS: Record<Variant, string> = {
    guías de CTA y cómodo como objetivo táctil. */
 const SIZES: Record<Size, string> = {
   md: "h-12 px-6 text-[0.95rem]",
-  lg: "h-14 px-8 text-base sm:text-lg",
+  lg: "h-14 px-7 text-base",
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2.5 rounded-full font-medium " +
-  "font-display tracking-tight transition-all duration-200 " +
-  "motion-safe:hover:-translate-y-0.5 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2.5 rounded-lg font-medium " +
+  "font-display tracking-tight transition-[color,background-color,border-color] duration-300 " +
+  "whitespace-nowrap";
 
 interface CommonProps {
   variant?: Variant;
@@ -60,7 +67,7 @@ function content({ icon, iconAfter, children }: CommonProps) {
   return (
     <>
       {!iconAfter && glyph}
-      <span>{children}</span>
+      <Roll>{children}</Roll>
       {iconAfter && glyph}
     </>
   );

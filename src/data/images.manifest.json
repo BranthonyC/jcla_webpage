@@ -180,5 +180,40 @@
     "width": 1080,
     "height": 1350,
     "widthSmall": 600
+  },
+  "stock-corte-tela": {
+    "src": "/images/stock/stock-corte-tela.webp",
+    "srcSmall": "/images/stock/stock-corte-tela-sm.webp",
+    "width": 1800,
+    "height": 1201,
+    "widthSmall": 900
+  },
+  "stock-cinta-saten": {
+    "src": "/images/stock/stock-cinta-saten.webp",
+    "srcSmall": "/images/stock/stock-cinta-saten-sm.webp",
+    "width": 1800,
+    "height": 2400,
+    "widthSmall": 900
+  },
+  "stock-ruedos-jeans": {
+    "src": "/images/stock/stock-ruedos-jeans.webp",
+    "srcSmall": "/images/stock/stock-ruedos-jeans-sm.webp",
+    "width": 1800,
+    "height": 1200,
+    "widthSmall": 900
+  },
+  "stock-prensatelas": {
+    "src": "/images/stock/stock-prensatelas.webp",
+    "srcSmall": "/images/stock/stock-prensatelas-sm.webp",
+    "width": 1800,
+    "height": 1201,
+    "widthSmall": 900
+  },
+  "stock-carretes": {
+    "src": "/images/stock/stock-carretes.webp",
+    "srcSmall": "/images/stock/stock-carretes-sm.webp",
+    "width": 1800,
+    "height": 1440,
+    "widthSmall": 900
   }
 }

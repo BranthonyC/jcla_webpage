@@ -1,61 +1,66 @@
-import { gallery, galleryHighlights, type GalleryItem } from "@/data/gallery";
+import { gallery, galleryHighlights } from "@/data/gallery";
 import { getDictionary, path, type Locale } from "@/i18n";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { ButtonLink } from "@/components/ui/Button";
-import { GalleryCarousel } from "@/components/ui/GalleryCarousel";
-import { Section } from "@/components/ui/Section";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import { GalleryGrid } from "./GalleryGrid";
 
 interface GallerySectionProps {
   locale: Locale;
-  /** `full` muestra todo el portafolio; si no, solo los destacados. */
+  /**
+   * `full`: todo el portafolio, bajo la cabecera de /galeria (sin título
+   * propio). `highlights`: seis destacados con su título, para otras páginas.
+   */
   variant?: "highlights" | "full";
-  as?: "h1" | "h2";
+  index?: string;
 }
 
-export function GallerySection({
-  locale,
-  variant = "highlights",
-  as = "h2",
-}: GallerySectionProps) {
+export function GallerySection({ locale, variant = "highlights", index }: GallerySectionProps) {
   const dict = getDictionary(locale);
-  const items: GalleryItem[] = variant === "full" ? gallery : galleryHighlights;
+  const t = dict.gallery;
+  const items = variant === "full" ? gallery : galleryHighlights.slice(0, 6);
 
   return (
-    <Section id="galeria" tone="cream">
-      {/* El encabezado va alineado a la izquierda, no centrado: comparte
-          fila con las flechas del carrusel. */}
-      <GalleryCarousel items={items} locale={locale}>
-        <SectionTitle
-          eyebrow={dict.gallery.eyebrow}
-          title={dict.gallery.title}
-          subtitle={dict.gallery.subtitle}
-          align="left"
-          as={as}
-        />
-      </GalleryCarousel>
+    <section id="galeria" className="relative overflow-x-clip bg-cream-100">
+      <div aria-hidden="true" className="paper-grid absolute inset-0" />
 
-      <div className="mt-12 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-        <ButtonLink
-          href={whatsappUrl(dict.whatsapp.galleryInquiry)}
-          icon="whatsapp"
-          className="w-full sm:w-auto"
-        >
-          {dict.gallery.cta}
-        </ButtonLink>
-
+      <div className="container-page relative py-20 sm:py-28 lg:pb-40">
         {variant === "highlights" && (
-          <ButtonLink
-            href={path("gallery", locale)}
-            variant="outline"
-            icon="arrowRight"
-            iconAfter
-            className="w-full sm:w-auto"
-          >
-            {dict.gallery.viewAll}
-          </ButtonLink>
+          <div className="mb-14 grid gap-8 lg:mb-20 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p data-reveal="up" className="mono-label text-ink-faint">
+                {index && `${index} — `}
+                {t.eyebrow}
+              </p>
+              <h2 data-reveal="lines" className="mt-5 text-[clamp(2.8rem,6.5vw,6.5rem)] leading-[0.95] text-ink">
+                {t.title}
+              </h2>
+            </div>
+            <p data-reveal="up" className="max-w-sm text-lg leading-relaxed text-ink-soft lg:col-span-4 lg:justify-self-end">
+              {t.subtitle}
+            </p>
+          </div>
         )}
+
+        <GalleryGrid items={items} locale={locale} />
+
+        <div className="mt-20 flex flex-col items-start gap-3 border-t border-line pt-10 sm:flex-row sm:items-center lg:mt-32">
+          <ButtonLink href={whatsappUrl(dict.whatsapp.galleryInquiry)} size="lg" icon="whatsapp" className="w-full sm:w-auto">
+            {t.cta}
+          </ButtonLink>
+          {variant === "highlights" && (
+            <ButtonLink
+              href={path("gallery", locale)}
+              variant="outline"
+              size="lg"
+              icon="arrowRight"
+              iconAfter
+              className="w-full sm:w-auto"
+            >
+              {t.viewAll}
+            </ButtonLink>
+          )}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

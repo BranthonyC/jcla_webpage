@@ -46,7 +46,6 @@ export const BLOG = {
   more: "Sigue leyendo",
   photoNote: "Foto de referencia del trabajo. Ver la nota al pie de la página.",
   minutes: (n: number) => `${n} min de lectura`,
-  ctaTitle: "El mismo oficio, para tu ropa",
 } as const;
 
 export const posts: BlogPost[] = [

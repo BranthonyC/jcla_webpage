@@ -31,3 +31,11 @@ yarn-error.log*
 # editores
 .vscode/
 .idea/
+
+# secretos (Estándar de Seguridad para Ingeniería)
+.env*
+!.env.example
+.aws/
+*.key
+.npmrc.local
+.netrc
