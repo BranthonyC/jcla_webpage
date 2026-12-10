@@ -33,7 +33,7 @@ export default function NotFound() {
         <h1 className="mt-6 font-display text-3xl font-semibold text-ink sm:text-4xl">
           {dict.notFound.title}
         </h1>
-        <Ruler className="mt-6 w-40" />
+        <Ruler className="mt-6 w-52" />
         <p className="mt-6 max-w-md leading-relaxed text-ink-soft">{dict.notFound.body}</p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">

@@ -23,7 +23,14 @@ export function HowItWorks({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const stack = ref.current;
-    if (!stack || !document.documentElement.classList.contains("motion-ok")) return;
+    if (!stack) return;
+
+    /* Los movimientos continuos de las ilustraciones solo corren en pantalla. */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.setAttribute("data-live", String(entry.isIntersecting)));
+    });
+    stack.querySelectorAll("[data-stack-card]").forEach((card) => io.observe(card));
+    if (!document.documentElement.classList.contains("motion-ok")) return () => io.disconnect();
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]", stack);
@@ -38,7 +45,10 @@ export function HowItWorks({ locale }: { locale: Locale }) {
       });
     }, stack);
 
-    return () => ctx.revert();
+    return () => {
+      io.disconnect();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -65,6 +75,7 @@ export function HowItWorks({ locale }: { locale: Locale }) {
               <li
                 key={step.title}
                 data-stack-card
+                data-live="false"
                 className="sticky top-[calc(var(--header-height)+0.5rem)] pb-5"
               >
                 <div
@@ -98,7 +109,7 @@ export function HowItWorks({ locale }: { locale: Locale }) {
                   </div>
 
                   <div className="relative flex items-center justify-center border-t border-line p-6 sm:p-10 lg:border-l lg:border-t-0">
-                    <Illo labels={t.illo} />
+                    <Illo labels={t.illo} tag={step.tag} />
                   </div>
 
                   <div

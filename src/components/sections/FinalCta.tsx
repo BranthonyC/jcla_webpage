@@ -27,7 +27,7 @@ export function FinalCta({ locale }: { locale: Locale }) {
             {dict.finalCta.title}
           </h2>
 
-          <Ruler className="mt-6 w-40 text-cream-50/40" />
+          <Ruler className="mt-6 w-56 text-cream-50/70" />
 
           <p className="mt-6 max-w-md text-lg leading-relaxed text-cream-50/85">
             {dict.finalCta.body}

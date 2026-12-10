@@ -17,7 +17,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <span className="font-serif text-4xl tracking-tight">{site.name}</span>
-            <Ruler className="mt-2 h-2.5 w-32 text-cream-100/40" />
+            <Ruler className="mt-3 w-48 text-cream-100/55" />
             <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-cream-100/70">
               {dict.footer.about}
             </p>

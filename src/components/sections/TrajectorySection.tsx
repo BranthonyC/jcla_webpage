@@ -97,7 +97,6 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
     ...FEATURED.map(({ key, slug, position }, i) => ({
       key,
       index: i + 1,
-      wide: true,
       title: t.featured[key].title,
       body: t.featured[key].body as string | undefined,
       alt: t.featured[key].alt,
@@ -108,7 +107,6 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
     ...MORE.map(({ key, slug, position }, i) => ({
       key,
       index: FEATURED.length + i + 1,
-      wide: false,
       title: t.more[key].title,
       body: undefined,
       alt: t.more[key].alt,
@@ -166,16 +164,15 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
               <li
                 key={card.key}
                 className={
-                  "flex shrink-0 snap-start flex-col " +
-                  (card.wide ? "w-[82vw] sm:w-[30rem] lg:w-[min(30rem,52svh)]" : "w-[70vw] sm:w-[22rem] lg:w-[min(22rem,40svh)]")
+                  "flex w-[78vw] shrink-0 snap-start flex-col sm:w-[24rem] lg:w-[min(24rem,44svh)]"
                 }
               >
                 <div className="overflow-hidden rounded-lg">
                   <Photo
                     asset={image(card.slug)}
                     alt={card.alt}
-                    sizes="(min-width: 1024px) 34rem, 82vw"
-                    className={`aspect-[4/5] w-full object-cover ${card.position} ${card.wide ? "" : "lg:aspect-square"}`}
+                    sizes="(min-width: 640px) 24rem, 78vw"
+                    className={`aspect-[4/5] w-full object-cover ${card.position}`}
                   />
                 </div>
                 <p className="mono-label mt-4 text-cream-50/50">
@@ -192,10 +189,10 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
               </li>
             ))}
 
-            <li className="flex w-[70vw] shrink-0 snap-start sm:w-[22rem] lg:w-[24rem]">
+            <li className="flex w-[78vw] shrink-0 snap-start items-start sm:w-[24rem] lg:w-[min(24rem,44svh)]">
               <Link
                 href="/blog/"
-                className="fabric group flex w-full flex-col justify-between rounded-lg p-7 text-cream-50"
+                className="fabric group flex aspect-[4/5] w-full flex-col justify-between rounded-lg p-7 text-cream-50"
               >
                 <span className="mono-label text-cream-50/70">Blog</span>
                 <span className="font-serif text-4xl leading-tight">{t.blogLink}</span>

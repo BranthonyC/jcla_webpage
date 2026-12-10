@@ -40,6 +40,8 @@
 
   /* Línea de la retícula: la tinta a muy baja opacidad. */
   --color-line: rgb(43 29 20 / 0.13);
+  /* La retícula de fondo va más tenue que las líneas de estructura. */
+  --color-grid: rgb(43 29 20 / 0.075);
 
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
@@ -162,10 +164,10 @@
   /* Papel de patronaje: cuadrícula mayor cada 6rem y menor cada 1.5rem. */
   .paper-grid {
     background-image:
-      linear-gradient(to right, var(--color-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px),
-      linear-gradient(to right, rgb(43 29 20 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(43 29 20 / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px),
+      linear-gradient(to right, rgb(43 29 20 / 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(43 29 20 / 0.03) 1px, transparent 1px);
     background-size:
       6rem 6rem,
       6rem 6rem,
@@ -277,6 +279,21 @@ html.motion-ok [data-cover] {
   height: 190svh;
 }
 
+/*
+ * SplitText envuelve cada línea en una máscara que recorta. Con el
+ * interlineado apretado de los titulares, las colas (g, p, y) y los acentos
+ * quedaban cortados: el relleno agranda la máscara y el margen negativo
+ * devuelve el interlineado a su lugar.
+ */
+.reveal-line {
+  padding-block: 0.08em 0.16em;
+  margin-block: -0.08em -0.16em;
+}
+.reveal-char {
+  padding-block: 0.06em 0.2em;
+  margin-block: -0.06em -0.2em;
+}
+
 /* Cortina de la intro: solo existe mientras `html.intro` está puesto. */
 .intro-curtain {
   display: none;
@@ -304,4 +321,62 @@ html.intro .intro-curtain {
   .smil-dot {
     display: none;
   }
+}
+
+/* Movimientos continuos de las ilustraciones de los pasos. */
+.illo-anim,
+.illo-anim * {
+  transform-box: fill-box;
+}
+[data-live="false"] .illo-anim,
+[data-live="false"] .illo-anim * {
+  animation-play-state: paused;
+}
+.illo-typing circle {
+  animation: illo-typing 1.2s ease-in-out infinite;
+}
+.illo-typing circle:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.illo-typing circle:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes illo-typing {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+.illo-pulse {
+  transform-origin: center;
+  animation: illo-pulse 2.2s ease-out infinite;
+}
+@keyframes illo-pulse {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+.illo-spin {
+  transform-box: view-box;
+  animation: illo-spin 2.4s linear infinite;
+}
+@keyframes illo-spin {
+  to { transform: rotate(360deg); }
+}
+.illo-needle {
+  animation: illo-needle 0.6s ease-in-out infinite alternate;
+}
+@keyframes illo-needle {
+  to { transform: translateY(7px); }
+}
+.illo-stitch {
+  animation: illo-stitch 1.2s linear infinite;
+}
+@keyframes illo-stitch {
+  to { stroke-dashoffset: -20; }
+}
+.illo-swing {
+  transform-box: view-box;
+  animation: illo-swing 3.2s ease-in-out infinite alternate;
+}
+@keyframes illo-swing {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
 }

@@ -132,6 +132,13 @@ export const en: Dictionary = {
       route: "Your home → Workshop",
       stitch: "3 mm topstitch",
       ready: "Ready",
+      reply: "Sure! Quote coming today.",
+      callouts: {
+        quote: ["Photo of the garment", "What you need", "Same-day reply"],
+        route: ["Your home", "Workshop", "Pickup"],
+        stitch: ["Needle", "Presser foot", "Topstitch"],
+        ready: ["Fitted to you", "Delivery tag"],
+      },
     },
     steps: [
       {

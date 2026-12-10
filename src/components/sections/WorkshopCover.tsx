@@ -50,10 +50,17 @@ export function WorkshopCover({ locale }: { locale: Locale }) {
         })
         .fromTo(
           q("[data-cover-panel]"),
-          { clipPath: mobile ? "inset(16% 5% 16% 5% round 14px)" : "inset(16% 12% 16% 12% round 18px)" },
+          /* Menos recorte arriba que abajo: la cara del sastre está arriba de la foto. */
+          { clipPath: mobile ? "inset(9% 5% 20% 5% round 14px)" : "inset(10% 12% 18% 12% round 18px)" },
           { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut" },
         )
-        .fromTo(q("[data-cover-photo]"), { scale: 1.25 }, { scale: 1, ease: "power2.inOut" }, 0);
+        /* El zoom se ancla en la cara (53 % 16 % de la foto) para no sacarla de cuadro. */
+        .fromTo(
+          q("[data-cover-photo]"),
+          { scale: 1.2, transformOrigin: "53% 16%" },
+          { scale: 1, ease: "power2.inOut" },
+          0,
+        );
     }, section);
 
     return () => ctx.revert();
@@ -68,14 +75,14 @@ export function WorkshopCover({ locale }: { locale: Locale }) {
             asset={image("taller")}
             alt={dict.cover.imageAlt}
             sizes="100vw"
-            className="h-full w-full object-cover object-[60%_top]"
+            className="h-full w-full object-cover object-[53%_12%]"
           />
         </div>
-        <div aria-hidden="true" className="absolute inset-0 bg-wine/75 mix-blend-multiply" />
+        <div aria-hidden="true" className="absolute inset-0 bg-wine/55 mix-blend-multiply" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-wine-dark/80 via-transparent to-transparent" />
 
         {/* Márgenes iguales o mayores que el recuadro inicial: el texto se ve completo desde el principio. */}
-        <div className="relative flex h-full flex-col justify-end px-[9%] pb-[19svh] lg:px-[15%]">
+        <div className="relative flex h-full flex-col justify-end px-[9%] pb-[23svh] lg:px-[15%] lg:pb-[21svh]">
           <div data-cover-text>
             <p className="mono-label text-cream-50/75">03 — {dict.cover.eyebrow}</p>
             <h2 className="mt-4 text-[clamp(4rem,13vw,11.5rem)] leading-[0.85] tracking-tight">
@@ -84,7 +91,7 @@ export function WorkshopCover({ locale }: { locale: Locale }) {
             <div className="mt-8 flex flex-col gap-5 border-t border-cream-50/25 pt-6 sm:flex-row sm:items-end sm:justify-between">
               <p className="max-w-xl text-lg text-cream-50/90 sm:text-xl">{dict.cover.subtitle}</p>
               <div className="flex flex-col gap-3 sm:items-end">
-                <Ruler className="w-40 text-cream-50/45" />
+                <Ruler className="w-56 text-cream-50/75" />
                 <p className="mono-label text-cream-50/80">
                   {dict.cover.experience} · WhatsApp {site.whatsapp.display}
                 </p>

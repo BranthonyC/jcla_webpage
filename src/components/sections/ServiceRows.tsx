@@ -62,7 +62,7 @@ export function ServiceRows({ rows, cta }: { rows: ServiceRow[]; cta: string }) 
   }, []);
 
   return (
-    <ul ref={listRef} className="relative border-b border-line">
+    <ul ref={listRef} className="relative">
       {rows.map((row, index) => (
         <li key={row.id} data-reveal="up" data-reveal-delay={index * 0.05}>
           <a
@@ -71,8 +71,9 @@ export function ServiceRows({ rows, cta }: { rows: ServiceRow[]; cta: string }) 
             rel="noopener noreferrer"
             data-row={index}
             className={
-              "group relative grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-2 border-t border-line py-7 " +
-              "transition-colors duration-300 hover:bg-cream-50/70 sm:py-9 " +
+              "group relative grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-2 py-7 " +
+              "transition-colors duration-300 hover:bg-cream-100 sm:py-9 " +
+              (index > 0 ? "border-t border-line " : "") +
               "lg:grid-cols-12 lg:gap-x-6 lg:px-2"
             }
           >
@@ -80,7 +81,7 @@ export function ServiceRows({ rows, cta }: { rows: ServiceRow[]; cta: string }) 
             <h3 className="font-serif text-[2.1rem] leading-none tracking-tight text-ink transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2 sm:text-5xl lg:col-span-5">
               {row.title}
             </h3>
-            <p className="col-start-2 text-[0.95rem] leading-relaxed text-ink-soft lg:col-span-4 lg:col-start-auto">
+            <p className="col-start-2 text-base leading-relaxed text-ink-soft lg:col-span-4 lg:col-start-auto">
               {row.short}
             </p>
             <span className="mono-label col-start-2 inline-flex items-center gap-2 text-wine lg:col-span-2 lg:col-start-auto lg:justify-self-end">

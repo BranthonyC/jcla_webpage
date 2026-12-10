@@ -51,7 +51,7 @@ export function Hero({ locale }: { locale: Locale }) {
     const play = () =>
       ctx.add(() => {
         const title = q("[data-hero-title]")[0] as HTMLElement | undefined;
-        if (title) split = SplitText.create(title, { type: "lines", mask: "lines" });
+        if (title) split = SplitText.create(title, { type: "lines", mask: "lines", linesClass: "reveal-line" });
         gsap.set(q("[data-hero-reveal]"), { opacity: 1 });
 
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
@@ -153,7 +153,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <span className="font-serif text-[1.35rem] leading-[1.05] sm:text-3xl lg:text-[2.6rem]">{dict.hero.tileTitle}</span>
         <span className="flex items-end justify-between gap-2">
           <span className="mono-label text-cream-50/75">{dict.hero.tileNote}</span>
-          <Ruler className="hidden h-2.5 w-20 text-cream-50/45 sm:block" />
+          <Ruler className="hidden w-36 text-cream-50/75 sm:block" />
         </span>
       </div>
 
@@ -186,7 +186,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <h1
           data-hero-title
           data-hero-reveal
-          className="mt-4 max-w-[13ch] text-[clamp(2.9rem,8.2vw,8.25rem)] leading-[0.95] lg:max-w-[52vw]"
+          className="mt-4 max-w-[13ch] text-[clamp(2.9rem,8.2vw,8.25rem)] leading-[0.95] lg:max-w-[calc(58vw-max(3rem,(100vw-84rem)/2+3rem)-2.5rem)] lg:text-[clamp(4rem,6.4vw,8.25rem)]"
         >
           {dict.hero.title}
         </h1>

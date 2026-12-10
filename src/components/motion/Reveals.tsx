@@ -83,15 +83,12 @@ export function Reveals() {
 
       gsap.utils.toArray<SVGElement>("[data-draw]").forEach((svg) => {
         const paths = svg.querySelectorAll(
-          ":is(path, line, polyline, circle, rect):not([data-nodraw]):not(.smil-dot)",
+          ":is(path, line, polyline, circle, rect):not([data-nodraw]):not([data-fill]):not(defs *):not(.illo-anim *):not(.smil-dot)",
         );
-        gsap.from(paths, {
-          drawSVG: 0,
-          duration: 1.6,
-          ease: "power2.inOut",
-          stagger: 0.06,
-          scrollTrigger: { trigger: svg, start: "top 80%", once: true },
-        });
+        /* Primero se trazan las líneas; después entran los rellenos y los textos. */
+        const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: "top 80%", once: true } });
+        tl.from(paths, { drawSVG: 0, duration: 1.4, ease: "power2.inOut", stagger: 0.025 });
+        tl.from(svg.querySelectorAll("[data-fill], text"), { opacity: 0, duration: 0.6, stagger: 0.015 }, 0.5);
       });
     });
 

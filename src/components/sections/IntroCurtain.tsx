@@ -30,7 +30,7 @@ export function IntroCurtain({ tagline }: { tagline: string }) {
     window.jcLenis?.stop();
     const word = curtain.querySelector<HTMLElement>("[data-intro-word]");
     const meta = curtain.querySelectorAll<HTMLElement>("[data-intro-meta]");
-    const split = word ? SplitText.create(word, { type: "chars", mask: "chars" }) : null;
+    const split = word ? SplitText.create(word, { type: "chars", mask: "chars", charsClass: "reveal-char" }) : null;
 
     const tl = gsap.timeline({ onComplete: finish });
     if (split) tl.from(split.chars, { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.035 });

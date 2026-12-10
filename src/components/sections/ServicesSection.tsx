@@ -90,7 +90,7 @@ function ServicesIndex({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="mt-20 lg:mt-28">
+        <div className="mt-20 rounded-xl bg-cream-50 px-5 ring-1 ring-line sm:px-8 lg:mt-28 lg:px-10">
           <ServiceRows rows={rows} cta={t.rowCta} />
         </div>
 

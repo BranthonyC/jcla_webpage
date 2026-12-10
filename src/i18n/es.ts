@@ -135,6 +135,13 @@ export const es = {
       route: "Tu casa → Taller",
       stitch: "Pespunte 3 mm",
       ready: "Lista",
+      reply: "¡Claro! Te cotizamos hoy.",
+      callouts: {
+        quote: ["Foto de la prenda", "Lo que necesitas", "Respuesta el mismo día"],
+        route: ["Tu casa", "Taller", "Recolección"],
+        stitch: ["Aguja", "Prensatelas", "Pespunte"],
+        ready: ["Ajustada a tu medida", "Etiqueta de entrega"],
+      },
     },
     steps: [
       {

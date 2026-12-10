@@ -48,7 +48,7 @@ export function AboutSection({ locale, variant = "summary", as = "h2" }: AboutSe
             {dict.about.title}
           </Heading>
 
-          <Ruler className="mt-5 w-36" />
+          <Ruler className="mt-5 w-48" />
 
           <p className="mt-6 font-display text-lg font-medium text-brand-800">{dict.about.lead}</p>
 
