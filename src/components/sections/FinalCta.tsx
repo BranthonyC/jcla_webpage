@@ -12,7 +12,8 @@ import { Ruler } from "@/components/ui/Ruler";
  * dos formas de empezar: el armador de fitting, para quien ya sabe qué
  * necesita, y el WhatsApp directo, para quien solo quiere preguntar.
  */
-export function FinalCta({ locale }: { locale: Locale }) {
+/** `index`: número de la sección en la página («02»); sin él, solo la etiqueta. */
+export function FinalCta({ locale, index }: { locale: Locale; index?: string }) {
   const dict = getDictionary(locale);
 
   return (
@@ -20,7 +21,7 @@ export function FinalCta({ locale }: { locale: Locale }) {
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-5">
           <p data-reveal="up" className="mono-label text-cream-50/65">
-            06 — {dict.finalCta.eyebrow}
+            {index && `${index} — `}{dict.finalCta.eyebrow}
           </p>
 
           <h2 data-reveal="lines" className="mt-5 text-[clamp(2.8rem,5.5vw,5rem)] leading-[0.95]">

@@ -28,7 +28,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Sin JS se ve la primera foto y la lista completa; en celular cada
  * servicio trae su propia foto y no hay columna fija.
  */
-export function ServicesShowcase({ items, cta }: { items: ShowcaseItem[]; cta: string }) {
+export function ServicesShowcase({
+  items,
+  cta,
+  headingLevel: Heading = "h3",
+}: {
+  items: ShowcaseItem[];
+  cta: string;
+  headingLevel?: "h2" | "h3";
+}) {
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -136,9 +144,9 @@ export function ServicesShowcase({ items, cta }: { items: ShowcaseItem[]; cta: s
               FIG. {pad(i + 1)} / {pad(items.length)}
             </p>
 
-            <h3 className="mt-6 font-serif text-[clamp(2.75rem,5vw,5rem)] font-normal leading-[0.95] tracking-tight text-ink">
+            <Heading className="mt-6 font-serif text-[clamp(2.75rem,5vw,5rem)] font-normal leading-[0.95] tracking-tight text-ink">
               {item.title}
-            </h3>
+            </Heading>
 
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">{item.description}</p>
 

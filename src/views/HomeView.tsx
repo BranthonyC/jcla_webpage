@@ -20,12 +20,12 @@ export function HomeView({ locale }: { locale: Locale }) {
 
       <IntroCurtain tagline={getDictionary(locale).nav.tagline} />
       <Hero locale={locale} />
-      <ServicesSection locale={locale} />
-      <HowItWorks locale={locale} />
-      <WorkshopCover locale={locale} />
-      <TrajectorySection locale={locale} />
-      <FaqSection locale={locale} />
-      <FinalCta locale={locale} />
+      <ServicesSection locale={locale} index="01" />
+      <HowItWorks locale={locale} index="02" />
+      <WorkshopCover locale={locale} index="03" />
+      <TrajectorySection locale={locale} index="04" />
+      <FaqSection locale={locale} index="05" />
+      <FinalCta locale={locale} index="06" />
     </>
   );
 }

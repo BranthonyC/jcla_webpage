@@ -30,7 +30,8 @@ const MORE = [
   { key: "highSociety", slug: "ig-high-society", position: "object-center" },
 ] as const;
 
-export function TrajectorySection({ locale }: { locale: Locale }) {
+/** `index`: número de la sección en la página («02»); sin él, solo la etiqueta. */
+export function TrajectorySection({ locale, index }: { locale: Locale; index?: string }) {
   const dict = getDictionary(locale);
   const t = dict.trajectory;
   const ref = useRef<HTMLElement>(null);
@@ -176,7 +177,7 @@ export function TrajectorySection({ locale }: { locale: Locale }) {
       <div className="container-page pt-24 sm:pt-32">
         <div className="grid gap-8 lg:grid-cols-12">
           <p data-reveal="up" className="mono-label text-cream-50/55 lg:col-span-12">
-            04 — {t.eyebrow}
+            {index && `${index} — `}{t.eyebrow}
           </p>
           <h2 data-reveal="lines" className="text-[clamp(2.8rem,6.5vw,6.5rem)] leading-[0.95] lg:col-span-7">
             {t.title}

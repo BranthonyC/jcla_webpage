@@ -13,7 +13,8 @@ import { Photo } from "@/components/ui/Photo";
  * se desplaza a otra velocidad.
  * La foto es de stock mientras llegan las del taller.
  */
-export function FaqSection({ locale }: { locale: Locale }) {
+/** `index`: número de la sección en la página («02»); sin él, solo la etiqueta. */
+export function FaqSection({ locale, index }: { locale: Locale; index?: string }) {
   const dict = getDictionary(locale);
   const t = dict.faq;
 
@@ -23,7 +24,7 @@ export function FaqSection({ locale }: { locale: Locale }) {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
             <p data-reveal="up" className="mono-label text-ink-faint">
-              05 — {t.eyebrow}
+              {index && `${index} — `}{t.eyebrow}
             </p>
             <h2 data-reveal="lines" className="mt-5 text-[clamp(2.8rem,5.5vw,5.25rem)] leading-[0.95] text-ink">
               {t.title}

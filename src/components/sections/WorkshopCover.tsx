@@ -21,7 +21,8 @@ import { Ruler } from "@/components/ui/Ruler";
  * del recuadro, así nunca queda oculto ni recortado si uno se detiene con
  * el panel a medio abrir. Sin JS o con movimiento reducido se ve abierta.
  */
-export function WorkshopCover({ locale }: { locale: Locale }) {
+/** `index`: número de la sección en la página («02»); sin él, solo la etiqueta. */
+export function WorkshopCover({ locale, index }: { locale: Locale; index?: string }) {
   const dict = getDictionary(locale);
   const ref = useRef<HTMLElement>(null);
 
@@ -84,7 +85,7 @@ export function WorkshopCover({ locale }: { locale: Locale }) {
         {/* Márgenes iguales o mayores que el recuadro inicial: el texto se ve completo desde el principio. */}
         <div className="relative flex h-full flex-col justify-end px-[9%] pb-[23svh] lg:px-[15%] lg:pb-[21svh]">
           <div data-cover-text>
-            <p className="mono-label text-cream-50/75">03 — {dict.cover.eyebrow}</p>
+            <p className="mono-label text-cream-50/75">{index && `${index} — `}{dict.cover.eyebrow}</p>
             <h2 className="mt-4 text-[clamp(4rem,13vw,11.5rem)] leading-[0.95] tracking-tight">
               {site.name}
             </h2>

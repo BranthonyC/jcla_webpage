@@ -16,7 +16,8 @@ import { STEP_ILLUSTRATIONS } from "./StepIllustrations";
  * Es la sección que más fricción quita en este rubro: la objeción
  * frecuente no es el precio, es no saber cómo empieza el trámite.
  */
-export function HowItWorks({ locale }: { locale: Locale }) {
+/** `index`: número de la sección en la página («02»); sin él, solo la etiqueta. */
+export function HowItWorks({ locale, index }: { locale: Locale; index?: string }) {
   const dict = getDictionary(locale);
   const t = dict.how;
   const ref = useRef<HTMLDivElement>(null);
@@ -65,7 +66,7 @@ export function HowItWorks({ locale }: { locale: Locale }) {
       <div className="container-page pt-24 sm:pt-32 lg:pt-40">
         <div className="grid gap-8 lg:grid-cols-12">
           <p data-reveal="up" className="mono-label text-ink-faint lg:col-span-12">
-            02 — {t.eyebrow}
+            {index && `${index} — `}{t.eyebrow}
           </p>
           <h2 data-reveal="lines" className="text-[clamp(2.6rem,5.6vw,5.5rem)] leading-[0.95] text-ink lg:col-span-8">
             {t.title}
